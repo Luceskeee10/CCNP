@@ -1,7 +1,15 @@
 # Final ENCOR Capstone — multi-domain troubleshooting
 
-**Build:** campus (SW1–SW4) + R1–R5 routed core, area 0 OSPF, per-VLAN L3 gateways, LACP access redundancy, primary/backup upstream routing, AAA baseline, syslog. This is a design brief rather than an already-wired single GNS3 project.
+**Tijd:** 120 minuten. Werk in twee afzonderlijke EVE-NG-labs om de zeven-nodegrens te respecteren.
 
-**Incident pack:** (1) silent VLAN allowed-list mismatch; (2) STP unexpected root; (3) OSPF timer mismatch; (4) broken BGP next hop; (5) missing syslog; (6) access ACL blocking DNS. Introduce 3–6 of these on your own saved working topology. Timebox 120 minutes.
+## Deel A — campus (60 min)
 
-**Pass:** restore intended forwarding, preserve isolation, justify all fixes, supply tests and rollbacks and document incident report. Score 80+.
+Gebruik [Chapter 05](eve-ng/ENCOR/Chapter-05-VLAN-Trunks-and-EtherChannel-Bundles/README.md) en de IP-planning daar. Bouw RSTP root SW1 VLAN10, SW2 VLAN20 en LACP Po1. Laat je partner twee fouten introduceren (VLAN allowed-list, andere STP-root of één shutdown). Herstel de campus en documenteer welke poorten blokkeren en waarom.
+
+## Deel B — routed core (60 min)
+
+Gebruik [Chapter 09](eve-ng/ENCOR/Chapter-09-Advanced-OSPF/README.md) en de IP-planning daar. Bouw area 0/10, ABRs, inter-area routes, logging buffered en een IP SLA probe. Laat je partner een timer mismatch en een ontbrekende SLA schedule aanbrengen. Herstel alle routes en verificatie.
+
+## Acceptatie
+
+Beide delen hebben aantoonbaar werkende reachability, gedocumenteerde root causes, minimale fixes, bewijs vóór/na en rollback. Score per deel: 25 eisen, 15 verificatie, 10 analyse; totaal minimaal 80/100.

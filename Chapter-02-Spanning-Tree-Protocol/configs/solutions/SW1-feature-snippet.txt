@@ -1,3 +1,0 @@
-! Apply only after matching your own interfaces and topology
-spanning-tree vlan 10 priority 4096
-spanning-tree vlan 20 priority 8192

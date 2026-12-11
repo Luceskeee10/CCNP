@@ -1,46 +1,48 @@
-# 15 — IP Services
-**Focus:** HSRP, NTP, NAT and DHCP relay  
-**Goal:** Configure first-hop redundancy with verified failover  
-**Level:** Guided exercise; protocol configuration is manual
-## Topology
-```mermaid
-flowchart LR
-  SW1["SW1 · switch"]
-  SW2["SW2 · switch"]
-  SW3["SW3 · switch"]
-  SW4["SW4 · switch"]
-  PC1["PC1 · pc"]
-  PC2["PC2 · pc"]
-  R1["R1 · router"]
-  SW1 ---|"Gi0/0 / Gi0/0"| SW2
-  SW1 ---|"Gi0/1 / Gi0/1"| SW2
-  SW1 ---|"Gi0/2 / Gi0/0"| SW3
-  SW2 ---|"Gi0/2 / Gi0/0"| SW4
-  SW3 ---|"Gi0/1 / Gi0/1"| SW4
-  SW3 ---|"Gi0/2 / eth0"| PC1
-  SW4 ---|"Gi0/2 / eth0"| PC2
-  SW2 ---|"Gi0/3 / Gi0/0"| R1
-```
-## Links
-| A | B | Routed subnet (campus uses VLAN addressing instead) |
+# ENCOR 15 — IP services
+
+![Netwerktopologie](topology.svg)
+
+## Opdrachten
+
+| Lab | Opdrachtfiche | Startbestand |
 |---|---|---|
-| SW1 Gi0/0 | SW2 Gi0/0 | VLAN / L2 |
-| SW1 Gi0/1 | SW2 Gi0/1 | VLAN / L2 |
-| SW1 Gi0/2 | SW3 Gi0/0 | VLAN / L2 |
-| SW2 Gi0/2 | SW4 Gi0/0 | VLAN / L2 |
-| SW3 Gi0/1 | SW4 Gi0/1 | VLAN / L2 |
-| SW3 Gi0/2 | PC1 eth0 | VLAN / L2 |
-| SW4 Gi0/2 | PC2 eth0 | VLAN / L2 |
-| SW2 Gi0/3 | R1 Gi0/0 | VLAN / L2 |
-## Exercises
-1. **Configuration:** start the corresponding UNL; verify interfaces, then implement the goal. Set VPCS IPs using configs/VPCS.
-2. **Troubleshooting:** start baseline and introduce a fault yourself: HSRP group mismatch; missing helper-address
-3. **Challenge:** start baseline; implement the goal, shut a redundant link, predict and measure convergence, restore it, and document evidence.
-## Verification
-- `show ip interface brief`
-- `show ip route`
-- `show interfaces`
-## Finish criteria
-- Document expected and actual paths, protocol state and failure/recovery evidence.
-- Compare with configs/Solution (only a baseline for guided labs).
-- Save configs, record progress, and stop nodes before opening the next lab.
+| 1 | [Configuration](01-configuration.md) | [Configuration.unl](Configuration.unl) |
+| 2 | [Troubleshooting](02-troubleshooting.md) | [Troubleshooting.unl](Troubleshooting.unl) |
+| 3 | [Challenge](03-challenge.md) | [Challenge.unl](Challenge.unl) |
+
+## IP- en interfaceplan
+
+| Link | A | B | IP A | IP B |
+|---:|---|---|---|---|
+| 1 | SW1 Gi0/0 | SW2 Gi0/0 | L2 / geen IP | L2 / geen IP |
+| 2 | SW1 Gi0/1 | SW2 Gi0/1 | L2 / geen IP | L2 / geen IP |
+| 3 | SW1 Gi0/2 | SW3 Gi0/0 | L2 / geen IP | L2 / geen IP |
+| 4 | SW2 Gi0/2 | SW4 Gi0/0 | L2 / geen IP | L2 / geen IP |
+| 5 | SW3 Gi0/1 | SW4 Gi0/1 | L2 / geen IP | L2 / geen IP |
+| 6 | SW3 Gi0/2 | PC1 eth0 | L2 / geen IP | 192.168.10.10 |
+| 7 | SW4 Gi0/2 | PC2 eth0 | L2 / geen IP | 192.168.20.10 |
+| 8 | SW2 Gi0/3 | R1 Gi0/0 | L2 / geen IP | L2 / geen IP |
+
+### Router- en loopbackadressen
+
+| Device | Interface | IPv4-adres | Mask |
+|---|---|---|---|
+| R1 | Gi0/0.10 | 192.168.10.1 | 255.255.255.0 |
+| R1 | Gi0/0.20 | 192.168.20.1 | 255.255.255.0 |
+
+### VPCS
+
+| Host | IP/prefix | Gateway |
+|---|---|---|
+| PC1 | 192.168.10.10/24 | 192.168.10.1 |
+| PC2 | 192.168.20.10/24 | 192.168.20.1 |
+
+Voer per host `ip ADRES/PREFIX GATEWAY` en `save` uit.
+
+**HSRP doel-IP:** wijzig R1 .1 naar .2, R2 .3 op VLAN10/20; virtuele .1. De tabel toont de oorspronkelijke startconfig.
+
+## Evaluatie
+
+Eén Active en één Standby per VLAN; na R1 uitval neemt R2 gateway over. Vereist extra node, totaal zes netwerkapparaten.
+
+[Terug naar labcatalogus](../../LABCATALOGUS.md)

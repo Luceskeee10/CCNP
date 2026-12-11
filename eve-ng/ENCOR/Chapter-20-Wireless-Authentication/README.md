@@ -1,33 +1,44 @@
-# 20 — Wireless Authentication
-**Focus:** 802.1X/EAP, RADIUS, WPA2/WPA3 concepts  
-**Goal:** Validate a RADIUS policy with a test host  
-**Level:** Guided exercise; protocol configuration is manual
-## Topology
-```mermaid
-flowchart LR
-  R1["R1 · router"]
-  SW1["SW1 · switch"]
-  PC1["PC1 · pc"]
-  PC2["PC2 · pc"]
-  R1 ---|"Gi0/0 / Gi0/0"| SW1
-  SW1 ---|"Gi0/1 / eth0"| PC1
-  SW1 ---|"Gi0/2 / eth0"| PC2
-```
-## Links
-| A | B | Routed subnet (campus uses VLAN addressing instead) |
+# ENCOR 20 — WLAN-authenticatie (begeleid)
+
+![Netwerktopologie](topology.svg)
+
+## Opdrachten
+
+| Lab | Opdrachtfiche | Startbestand |
 |---|---|---|
-| R1 Gi0/0 | SW1 Gi0/0 | VLAN / L2 |
-| SW1 Gi0/1 | PC1 eth0 | VLAN / L2 |
-| SW1 Gi0/2 | PC2 eth0 | VLAN / L2 |
-## Exercises
-1. **Configuration:** start the corresponding UNL; verify interfaces, then implement the goal. Set VPCS IPs using configs/VPCS.
-2. **Troubleshooting:** start baseline and introduce a fault yourself: Shared secret mismatch; EAP identity issue
-3. **Challenge:** start baseline; implement the goal, shut a redundant link, predict and measure convergence, restore it, and document evidence.
-## Verification
-- `show ip interface brief`
-- `show ip route`
-- `show interfaces`
-## Finish criteria
-- Document expected and actual paths, protocol state and failure/recovery evidence.
-- Compare with configs/Solution (only a baseline for guided labs).
-- Save configs, record progress, and stop nodes before opening the next lab.
+| 1 | [Configuration](01-configuration.md) | [Configuration.unl](Configuration.unl) |
+| 2 | [Troubleshooting](02-troubleshooting.md) | [Troubleshooting.unl](Troubleshooting.unl) |
+| 3 | [Challenge](03-challenge.md) | [Challenge.unl](Challenge.unl) |
+
+## IP- en interfaceplan
+
+| Link | A | B | IP A | IP B |
+|---:|---|---|---|---|
+| 1 | R1 Gi0/0 | SW1 Gi0/0 | L2 / geen IP | L2 / geen IP |
+| 2 | SW1 Gi0/1 | PC1 eth0 | L2 / geen IP | 192.168.10.10 |
+| 3 | SW1 Gi0/2 | PC2 eth0 | L2 / geen IP | 192.168.20.10 |
+
+### Router- en loopbackadressen
+
+| Device | Interface | IPv4-adres | Mask |
+|---|---|---|---|
+| R1 | Loopback0 | 172.16.20.1 | 255.255.255.255 |
+| R1 | Gi0/0.10 | 192.168.10.1 | 255.255.255.0 |
+| R1 | Gi0/0.20 | 192.168.20.1 | 255.255.255.0 |
+
+### VPCS
+
+| Host | IP/prefix | Gateway |
+|---|---|---|
+| PC1 | 192.168.10.10/24 | 192.168.10.1 |
+| PC2 | 192.168.20.10/24 | 192.168.20.1 |
+
+Voer per host `ip ADRES/PREFIX GATEWAY` en `save` uit.
+
+**Handmatige bekabelde voorbereiding:** op SW1 Gi0/0 trunk; VLAN 10 access op Gi0/1, VLAN 20 access op Gi0/2. Op R1 Gi0/0 no shutdown; subinterfaces .10 en .20 met encapsulation dot1Q VLAN-ID en bovenstaande IP’s. Dit is doelconfig, niet automatisch aanwezig.
+
+## Evaluatie
+
+Bekabelde onderlaag bereikbaar; authenticatieflow en foutanalyse gedocumenteerd. Zonder RADIUS/AP geen live EAP.
+
+[Terug naar labcatalogus](../../LABCATALOGUS.md)

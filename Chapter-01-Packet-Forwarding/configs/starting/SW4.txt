@@ -1,2 +1,0 @@
-hostname SW4
-no ip domain-lookup

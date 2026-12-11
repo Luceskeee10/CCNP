@@ -218,4 +218,7 @@ def main():
     with zipfile.ZipFile(dest/"CCNP-ENARSI-EVE.zip","w",zipfile.ZIP_DEFLATED) as z:
         for p in more:z.write(p,p.relative_to(dest))
     print(f"Built {len(labs)+len(more)} UNL files")
-if __name__=="__main__":main()
+if __name__=="__main__":
+    main()
+    from eve_workbooks import main as workbooks
+    workbooks()

@@ -1,6 +1,6 @@
 # CCNP ENCOR & ENARSI — EVE-NG Learning Academy
 
-Nederlandstalige leeromgeving met Engelstalige technische termen. EVE-NG is voortaan de primaire emulator; de oorspronkelijke GNS3-bestanden blijven als legacy beschikbaar.
+Nederlandstalige leeromgeving met Engelstalige technische termen. EVE-NG is de enige ondersteunde labomgeving.
 
 ## Direct beginnen
 
@@ -8,7 +8,7 @@ Nederlandstalige leeromgeving met Engelstalige technische termen. EVE-NG is voor
 2. Download [ENCOR import ZIP](eve-ng/CCNP-ENCOR-EVE.zip) of [ENARSI import ZIP](eve-ng/CCNP-ENARSI-EVE.zip) via GitHub (Download raw file).
 3. In EVE-NG kies **Import lab** en selecteer de ZIP. Pak deze niet eerst uit.
 4. Open één lab, start de nodes, controleer **Startup-configs** en voer de VPCS-configuraties uit.
-5. Lees de bijhorende README in [ENCOR](eve-ng/ENCOR) of [ENARSI](eve-ng/ENARSI); oplossingen staan apart in configs/Solution.
+5. Open de [complete labcatalogus met alle 111 opdrachtfiches](eve-ng/LABCATALOGUS.md). Kies het hoofdstuk en de variant. Alle relevante IP-adressen, interfaces, doelstellingen, scenario’s en verificatiecriteria staan op de opdrachtpagina.
 
 | Pakket | Onderwerpen | UNL-bestanden |
 |---|---:|---:|
@@ -16,7 +16,7 @@ Nederlandstalige leeromgeving met Engelstalige technische termen. EVE-NG is voor
 | ENARSI uitbreiding | 8 | 24 |
 | Totaal | 37 | 111 |
 
-Elke map bevat een vooraf gemaakte topologie, Mermaid-netwerktekening, poortmapping, configuratiebestanden en drie oefenvarianten. Configuration en Challenge starten met een basisconfiguratie; Troubleshooting bevat voor de ondersteunde scenario's een geïnjecteerde fout. Overige scenario's zijn expliciet begeleide opdrachten, geen werkende fout-snapshot. Dit is geen garantie op volledige examendekking.
+Elke map bevat een vooraf gemaakte topologie, SVG-netwerktekening, poortmapping, configuratiebestanden en drie oefenvarianten. Configuration en Challenge starten met een basisconfiguratie; Troubleshooting bevat voor de ondersteunde scenario's een geïnjecteerde fout. Overige scenario's zijn expliciet begeleide opdrachten, geen werkende fout-snapshot. Dit is geen garantie op volledige examendekking.
 
 ## Imageprofiel
 
@@ -33,7 +33,8 @@ De ZIPs gebruiken de lichte IOSv/IOSvL2-images, zodat ze passen op een 32 GB lap
 - [Installatie en import](eve-ng/INSTALLATIE.md)
 - [Studievoortgang ENCOR](tracking/progress.csv)
 - [Studievoortgang ENARSI](eve-ng/ENARSI-progress.csv)
-- [Oorspronkelijke GNS3-documentatie](docs/GNS3-LEGACY.md)
+- [Complete labcatalogus](eve-ng/LABCATALOGUS.md)
+- [Eindopdracht](FINAL-CAPSTONE.md)
 
 ## Status en beperkingen
 

@@ -1,0 +1,36 @@
+hostname R1
+no ip domain-lookup
+interface Gi0/0
+ ip address 10.9.1.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/1
+ ip address 10.9.2.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/2
+ ip address 10.9.7.2 255.255.255.252
+ no shutdown
+ exit
+interface Loopback0
+ ip address 172.16.9.1 255.255.255.255
+ exit
+router ospf 1
+ router-id 1.1.1.1
+ exit
+interface Gi0/0
+ ip ospf 1 area 0
+ exit
+interface Gi0/1
+ ip ospf 1 area 0
+ exit
+interface Gi0/2
+ ip ospf 1 area 0
+ exit
+interface Loopback0
+ ip ospf 1 area 0
+ exit
+interface Gi0/0
+ ip ospf hello-interval 30
+ exit
+end

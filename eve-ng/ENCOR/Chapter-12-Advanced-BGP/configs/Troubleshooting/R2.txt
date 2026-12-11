@@ -1,0 +1,24 @@
+hostname R2
+no ip domain-lookup
+interface Gi0/0
+ ip address 10.12.1.2 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/1
+ ip address 10.12.2.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/2
+ ip address 10.12.3.1 255.255.255.252
+ no shutdown
+ exit
+interface Loopback0
+ ip address 172.16.12.2 255.255.255.255
+ exit
+router bgp 65002
+ network 172.16.12.2 mask 255.255.255.255
+ neighbor 10.12.1.1 remote-as 65001
+ neighbor 10.12.2.2 remote-as 65003
+ neighbor 10.12.3.2 remote-as 65004
+ exit
+end

@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<lab name="Overlay Tunnels - Configuration" id="0d7ecf66-4592-58b2-b45b-43cef8277a40" version="1" author="CCNP Academy" description="Establish GRE tunnel between edge routers and run route over tunnel">
+  <topology>
+    <nodes>
+      <node id="1" name="EDGE1" type="qemu" template="vios" left="300" top="300" icon="Router.png" console="telnet" delay="0" config="1" image="vios-router" cpu="1" ram="512" ethernet="4" uuid="5345c542-6093-5919-8e78-79375fe740d3">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="1" />
+        <interface id="1" name="Gi0/1" type="ethernet" network_id="3" />
+      </node>
+      <node id="2" name="ISP" type="qemu" template="vios" left="670" top="300" icon="Router.png" console="telnet" delay="0" config="1" image="vios-router" cpu="1" ram="512" ethernet="4" uuid="8fce0227-45a6-50c1-9b09-b20bb449c65d">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="1" />
+        <interface id="1" name="Gi0/1" type="ethernet" network_id="2" />
+      </node>
+      <node id="3" name="EDGE2" type="qemu" template="vios" left="1050" top="300" icon="Router.png" console="telnet" delay="0" config="1" image="vios-router" cpu="1" ram="512" ethernet="4" uuid="c47c307a-6447-527b-8458-201e029780ca">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="2" />
+        <interface id="1" name="Gi0/1" type="ethernet" network_id="4" />
+      </node>
+      <node id="4" name="PC1" type="vpcs" template="vpcs" left="150" top="490" icon="Desktop.png" console="telnet" delay="0" config="0">
+        <interface id="0" name="eth0" type="ethernet" network_id="3" />
+      </node>
+      <node id="5" name="PC2" type="vpcs" template="vpcs" left="1200" top="490" icon="Desktop.png" console="telnet" delay="0" config="0">
+        <interface id="0" name="eth0" type="ethernet" network_id="4" />
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="EDGE1-ISP-1" left="0" top="0" visibility="0" icon="lan.png" />
+      <network id="2" type="bridge" name="ISP-EDGE2-2" left="0" top="0" visibility="0" icon="lan.png" />
+      <network id="3" type="bridge" name="EDGE1-PC1-3" left="0" top="0" visibility="0" icon="lan.png" />
+      <network id="4" type="bridge" name="EDGE2-PC2-4" left="0" top="0" visibility="0" icon="lan.png" />
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgRURHRTEKbm8gaXAgZG9tYWluLWxvb2t1cAppbnRlcmZhY2UgR2kwLzAKIGlwIGFkZHJlc3MgMTAuMTYuMS4xIDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KIGV4aXQKaW50ZXJmYWNlIEdpMC8xCiBpcCBhZGRyZXNzIDEwLjE2LjMuMSAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCiBleGl0CmludGVyZmFjZSBMb29wYmFjazAKIGlwIGFkZHJlc3MgMTcyLjE2LjE2LjEgMjU1LjI1NS4yNTUuMjU1CiBleGl0CmVuZAo=</config>
+      <config id="2">aG9zdG5hbWUgSVNQCm5vIGlwIGRvbWFpbi1sb29rdXAKaW50ZXJmYWNlIEdpMC8wCiBpcCBhZGRyZXNzIDEwLjE2LjEuMiAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCiBleGl0CmludGVyZmFjZSBHaTAvMQogaXAgYWRkcmVzcyAxMC4xNi4yLjEgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgogZXhpdAppbnRlcmZhY2UgTG9vcGJhY2swCiBpcCBhZGRyZXNzIDE3Mi4xNi4xNi4yIDI1NS4yNTUuMjU1LjI1NQogZXhpdAplbmQK</config>
+      <config id="3">aG9zdG5hbWUgRURHRTIKbm8gaXAgZG9tYWluLWxvb2t1cAppbnRlcmZhY2UgR2kwLzAKIGlwIGFkZHJlc3MgMTAuMTYuMi4yIDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KIGV4aXQKaW50ZXJmYWNlIEdpMC8xCiBpcCBhZGRyZXNzIDEwLjE2LjQuMSAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCiBleGl0CmludGVyZmFjZSBMb29wYmFjazAKIGlwIGFkZHJlc3MgMTcyLjE2LjE2LjMgMjU1LjI1NS4yNTUuMjU1CiBleGl0CmVuZAo=</config>
+    </configs>
+  </objects>
+</lab>

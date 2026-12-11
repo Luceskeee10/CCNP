@@ -1,0 +1,18 @@
+hostname R2
+no ip domain-lookup
+interface Gi0/0
+ ip address 10.34.1.2 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/1
+ ip address 10.34.3.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/2
+ ip address 10.34.4.1 255.255.255.252
+ no shutdown
+ exit
+interface Loopback0
+ ip address 172.16.34.2 255.255.255.255
+ exit
+end

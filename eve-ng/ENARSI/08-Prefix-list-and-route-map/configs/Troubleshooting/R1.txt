@@ -1,0 +1,29 @@
+hostname R1
+no ip domain-lookup
+interface Gi0/0
+ ip address 10.37.1.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/1
+ ip address 10.37.2.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/2
+ ip address 10.37.7.2 255.255.255.252
+ no shutdown
+ exit
+interface Loopback0
+ ip address 172.16.37.1 255.255.255.255
+ exit
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.0.0 0.255.255.255 area 0
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+ip prefix-list LAB seq 10 permit 172.16.0.0/16 le 32
+route-map LAB permit 10
+ match ip address prefix-list LAB
+ exit
+no ip prefix-list LAB seq 10
+ip prefix-list LAB seq 10 deny 172.16.0.0/16 le 32
+end

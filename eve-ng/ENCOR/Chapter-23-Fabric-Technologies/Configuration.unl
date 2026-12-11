@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<lab name="Fabric Technologies - Configuration" id="b9104858-bf19-5d5e-97e1-e3e23d50fa08" version="1" author="CCNP Academy" description="Design fabric control/data plane in worksheet and verify underlay routing">
+  <topology>
+    <nodes>
+      <node id="1" name="UNDERLAY1" type="qemu" template="vios" left="350" top="300" icon="Router.png" console="telnet" delay="0" config="1" image="vios-router" cpu="1" ram="512" ethernet="4" uuid="a451eacf-3364-513c-84cb-157294d83f6a">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="1" />
+        <interface id="1" name="Gi0/1" type="ethernet" network_id="3" />
+      </node>
+      <node id="2" name="UNDERLAY2" type="qemu" template="vios" left="750" top="200" icon="Router.png" console="telnet" delay="0" config="1" image="vios-router" cpu="1" ram="512" ethernet="4" uuid="28cd8b76-189e-500f-9a64-aca7737e3bf4">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="1" />
+        <interface id="1" name="Gi0/1" type="ethernet" network_id="2" />
+      </node>
+      <node id="3" name="UNDERLAY3" type="qemu" template="vios" left="1100" top="300" icon="Router.png" console="telnet" delay="0" config="1" image="vios-router" cpu="1" ram="512" ethernet="4" uuid="46ec01e3-6985-56ff-bccf-cf7d8eed7484">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="2" />
+        <interface id="1" name="Gi0/1" type="ethernet" network_id="4" />
+      </node>
+      <node id="4" name="CLIENT1" type="vpcs" template="vpcs" left="250" top="520" icon="Desktop.png" console="telnet" delay="0" config="0">
+        <interface id="0" name="eth0" type="ethernet" network_id="3" />
+      </node>
+      <node id="5" name="CLIENT2" type="vpcs" template="vpcs" left="1200" top="520" icon="Desktop.png" console="telnet" delay="0" config="0">
+        <interface id="0" name="eth0" type="ethernet" network_id="4" />
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="UNDERLAY1-UNDERLAY2-1" left="0" top="0" visibility="0" icon="lan.png" />
+      <network id="2" type="bridge" name="UNDERLAY2-UNDERLAY3-2" left="0" top="0" visibility="0" icon="lan.png" />
+      <network id="3" type="bridge" name="UNDERLAY1-CLIENT1-3" left="0" top="0" visibility="0" icon="lan.png" />
+      <network id="4" type="bridge" name="UNDERLAY3-CLIENT2-4" left="0" top="0" visibility="0" icon="lan.png" />
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgVU5ERVJMQVkxCm5vIGlwIGRvbWFpbi1sb29rdXAKaW50ZXJmYWNlIEdpMC8wCiBpcCBhZGRyZXNzIDEwLjIzLjEuMSAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCiBleGl0CmludGVyZmFjZSBHaTAvMQogaXAgYWRkcmVzcyAxMC4yMy4zLjEgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgogZXhpdAppbnRlcmZhY2UgTG9vcGJhY2swCiBpcCBhZGRyZXNzIDE3Mi4xNi4yMy4xIDI1NS4yNTUuMjU1LjI1NQogZXhpdAplbmQK</config>
+      <config id="2">aG9zdG5hbWUgVU5ERVJMQVkyCm5vIGlwIGRvbWFpbi1sb29rdXAKaW50ZXJmYWNlIEdpMC8wCiBpcCBhZGRyZXNzIDEwLjIzLjEuMiAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCiBleGl0CmludGVyZmFjZSBHaTAvMQogaXAgYWRkcmVzcyAxMC4yMy4yLjEgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgogZXhpdAppbnRlcmZhY2UgTG9vcGJhY2swCiBpcCBhZGRyZXNzIDE3Mi4xNi4yMy4yIDI1NS4yNTUuMjU1LjI1NQogZXhpdAplbmQK</config>
+      <config id="3">aG9zdG5hbWUgVU5ERVJMQVkzCm5vIGlwIGRvbWFpbi1sb29rdXAKaW50ZXJmYWNlIEdpMC8wCiBpcCBhZGRyZXNzIDEwLjIzLjIuMiAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCiBleGl0CmludGVyZmFjZSBHaTAvMQogaXAgYWRkcmVzcyAxMC4yMy40LjEgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgogZXhpdAppbnRlcmZhY2UgTG9vcGJhY2swCiBpcCBhZGRyZXNzIDE3Mi4xNi4yMy4zIDI1NS4yNTUuMjU1LjI1NQogZXhpdAplbmQK</config>
+    </configs>
+  </objects>
+</lab>

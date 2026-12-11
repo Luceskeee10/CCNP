@@ -1,0 +1,33 @@
+hostname R2
+no ip domain-lookup
+interface Gi0/0
+ ip address 10.32.1.2 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/1
+ ip address 10.32.3.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/2
+ ip address 10.32.4.1 255.255.255.252
+ no shutdown
+ exit
+interface Loopback0
+ ip address 172.16.32.2 255.255.255.255
+ exit
+router ospf 1
+ router-id 2.2.2.2
+ network 10.0.0.0 0.255.255.255 area 0
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+router bgp 65000
+ neighbor 172.16.32.1 remote-as 65000
+ neighbor 172.16.32.1 update-source Loopback0
+ neighbor 172.16.32.3 remote-as 65000
+ neighbor 172.16.32.3 update-source Loopback0
+ neighbor 172.16.32.4 remote-as 65000
+ neighbor 172.16.32.4 update-source Loopback0
+ neighbor 172.16.32.5 remote-as 65000
+ neighbor 172.16.32.5 update-source Loopback0
+ exit
+end

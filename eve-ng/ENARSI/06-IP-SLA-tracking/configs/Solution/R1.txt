@@ -1,0 +1,29 @@
+hostname R1
+no ip domain-lookup
+interface Gi0/0
+ ip address 10.35.1.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/1
+ ip address 10.35.2.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/2
+ ip address 10.35.7.2 255.255.255.252
+ no shutdown
+ exit
+interface Loopback0
+ ip address 172.16.35.1 255.255.255.255
+ exit
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.0.0 0.255.255.255 area 0
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+ip sla 1
+ icmp-echo 10.35.1.2
+ frequency 5
+ exit
+ip sla schedule 1 life forever start-time now
+track 1 ip sla 1 reachability
+end

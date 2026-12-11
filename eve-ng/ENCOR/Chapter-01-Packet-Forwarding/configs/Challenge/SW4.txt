@@ -1,0 +1,25 @@
+hostname SW4
+no ip domain-lookup
+vtp mode transparent
+vlan 10
+vlan 20
+vlan 30
+vlan 40
+exit
+interface Gi0/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ no shutdown
+ exit
+interface Gi0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ no shutdown
+ exit
+interface Gi0/2
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ no shutdown
+ exit
+end

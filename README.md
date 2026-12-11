@@ -1,32 +1,40 @@
-# CCNP ENCOR 350-401 – GNS3 Learning Academy
+# CCNP ENCOR & ENARSI — EVE-NG Learning Academy
 
-Een **uitvoerbaar leerproject als bronpakket** met 29 hoofdstukken, 87 opdrachten (29 configuratie-, 29 troubleshooting-, 29 challenge-labs), 29 GNS3-projectscaffolds, topologiespecificaties en een script dat echte GNS3-nodes/links kan aanmaken via de GNS3 Controller API.
+Nederlandstalige leeromgeving met Engelstalige technische termen. EVE-NG is voortaan de primaire emulator; de oorspronkelijke GNS3-bestanden blijven als legacy beschikbaar.
 
-> **Belangrijk:** Cisco IOSv/IOSvL2/IOL/IOS XE-images zitten **niet** in dit pakket (licenties). De `.gns3`-bestanden zijn lege, geldige **projectscaffolds** en tonen nog geen werkende router/switch-topologie totdat `tools/gns3_deploy.py` de nodes en links aanmaakt in jouw eigen GNS3-server, met jouw reeds geïnstalleerde router/switch-templates. De deployment is niet op een live GNS3-server getest. Bekijk `docs/INSTALLATIE.md`.
+## Direct beginnen
 
-## Starten (GNS3 2.2 aanbevolen)
+1. Start EVE-NG en controleer IOSv en IOSvL2.
+2. Download [ENCOR import ZIP](eve-ng/CCNP-ENCOR-EVE.zip) of [ENARSI import ZIP](eve-ng/CCNP-ENARSI-EVE.zip) via GitHub (Download raw file).
+3. In EVE-NG kies **Import lab** en selecteer de ZIP. Pak deze niet eerst uit.
+4. Open één lab, start de nodes, controleer **Startup-configs** en voer de VPCS-configuraties uit.
+5. Lees de bijhorende README in [ENCOR](eve-ng/ENCOR) of [ENARSI](eve-ng/ENARSI); oplossingen staan apart in configs/Solution.
 
-1. Importeer legitiem verkregen IOSv / IOSvL2 of andere geschikte templates in GNS3. Zet je GNS3-controller/API aan, typisch `http://127.0.0.1:3080`.
-2. `python tools/gns3_deploy.py --list-templates`
-3. `python tools/gns3_deploy.py --chapter 2 --router-template "IOSv" --switch-template "IOSvL2"`
-4. Open het nieuwe project in GNS3; controleer de interface-toewijzing in `Chapter-02-*/topology.json` en in het deployrapport. Configureer de nodes met `configs/starting/` of door de labinstructies te volgen.
-5. Voor een volgende opdracht laad je een eigen GNS3 snapshot of de configuratie uit `configs/solutions/` (niet automatisch gepusht).
+| Pakket | Onderwerpen | UNL-bestanden |
+|---|---:|---:|
+| ENCOR | 29 | 87 |
+| ENARSI uitbreiding | 8 | 24 |
+| Totaal | 37 | 111 |
 
-## Het pakket
+Elke map bevat een vooraf gemaakte topologie, Mermaid-netwerktekening, poortmapping, configuratiebestanden en drie oefenvarianten. Configuration en Challenge starten met een basisconfiguratie; Troubleshooting bevat voor de ondersteunde scenario's een geïnjecteerde fout. Overige scenario's zijn expliciet begeleide opdrachten, geen werkende fout-snapshot. Dit is geen garantie op volledige examendekking.
 
-- `chapters/`: 29 hoofdstukken × drie gedetailleerde opdrachten + verificatie en solutions.
-- `gns3-projects/`: `.gns3` projectscaffolds per hoofdstuk (GNS3 2.2).
-- `topologies/`: volledig gespecificeerde netwerkdiagrammen en links als JSON.
-- `tools/gns3_deploy.py`: maakt **daadwerkelijk** projecten, nodes en links op jouw GNS3-controller met bestaande templates.
-- `tools/validate_project.py`: controleert structuur en JSON.
-- `automation/`: werkend Python mock-API voorbeeld, Ansible-playbook en inventory-template.
-- `tracking/`: studievoortgang als CSV.
-- `docs/`: installatie, beperkingen, scores, troubleshooting-methodiek.
+## Imageprofiel
 
-## Capaciteit & scope
+| Rol | EVE mapnaam | Template |
+|---|---|---|
+| Router | vios-router | vios |
+| Switch | viosl2-switch | viosl2 |
+| Host | ingebouwde VPCS | vpcs |
+| IOS-XE verdieping (optioneel) | c8000v-17.06.03 | c8000v |
+| IOS-XE alternatief (optioneel) | csr1000vng-universalk9.17.03.05 | csr1000vng |
 
-GNS3 met eigen appliance-images voor Layer 2/3; sommige features zijn image/licentieafhankelijk. Wireless RF, echte Cisco SD-Access/SD-WAN fabric en sommige securityfuncties zijn **conceptuele / begeleide labs**, geen volledige RF- of fabric-emulatie. Voor deze thema's zijn gespecialiseerde appliances, echte hardware of Cisco sandboxes nodig.
+De ZIPs gebruiken de lichte IOSv/IOSvL2-images, zodat ze passen op een 32 GB laptop en binnen zeven netwerkapparaten per lab. Gebruik rechtmatig verkregen images. CSR en Catalyst zijn optionele handmatige vervangers voor afzonderlijke IOS-XE-opdrachten; hun interfacebenamingen verschillen. Geen vendor-images inbegrepen.
 
-## Copyright
+- [Installatie en import](eve-ng/INSTALLATIE.md)
+- [Studievoortgang ENCOR](tracking/progress.csv)
+- [Studievoortgang ENARSI](eve-ng/ENARSI-progress.csv)
+- [Oorspronkelijke GNS3-documentatie](docs/GNS3-LEGACY.md)
 
-Originele zelfgeschreven opdrachten. Geen Cisco OS-images, boekhoofdstukken of examenmateriaal inbegrepen.
+## Status en beperkingen
+
+XML, links, configuratie-encoding en ZIP-structuur zijn offline gevalideerd. De labs zijn niet live gestart op een EVE-NG server; controleer startup-configs en image-specifieke CLI-ondersteuning. VPCS IPs worden handmatig ingesteld. Wireless RF/roaming, echte SD-Access/SD-WAN en bepaalde security- en automationfeatures vragen aanvullende appliances of sandboxes. De ENARSI-uitbreiding is een basisset, geen volledige ENARSI-cursus.

@@ -1,0 +1,6 @@
+hostname R1
+no ip domain-lookup
+interface Loopback0
+ ip address 172.16.20.1 255.255.255.255
+ exit
+end

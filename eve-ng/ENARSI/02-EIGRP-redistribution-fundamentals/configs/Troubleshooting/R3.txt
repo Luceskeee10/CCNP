@@ -1,0 +1,23 @@
+hostname R3
+no ip domain-lookup
+interface Gi0/0
+ ip address 10.31.3.2 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/1
+ ip address 10.31.5.1 255.255.255.252
+ no shutdown
+ exit
+interface Loopback0
+ ip address 172.16.31.3 255.255.255.255
+ exit
+router ospf 1
+ router-id 3.3.3.3
+ network 10.0.0.0 0.255.255.255 area 0
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+router eigrp 100
+ network 10.0.0.0
+ network 172.16.0.0
+ exit
+end

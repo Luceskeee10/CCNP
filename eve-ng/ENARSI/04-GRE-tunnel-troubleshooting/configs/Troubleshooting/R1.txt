@@ -1,0 +1,31 @@
+hostname R1
+no ip domain-lookup
+interface Gi0/0
+ ip address 10.33.1.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/1
+ ip address 10.33.2.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/2
+ ip address 10.33.7.2 255.255.255.252
+ no shutdown
+ exit
+interface Loopback0
+ ip address 172.16.33.1 255.255.255.255
+ exit
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.0.0 0.255.255.255 area 0
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+interface Tunnel0
+ ip address 192.0.2.1 255.255.255.252
+ tunnel source Loopback0
+ tunnel destination 172.16.33.5
+ exit
+interface Tunnel0
+ tunnel destination 192.0.2.99
+ exit
+end

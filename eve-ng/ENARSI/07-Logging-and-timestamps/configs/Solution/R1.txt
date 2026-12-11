@@ -1,0 +1,25 @@
+hostname R1
+no ip domain-lookup
+interface Gi0/0
+ ip address 10.36.1.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/1
+ ip address 10.36.2.1 255.255.255.252
+ no shutdown
+ exit
+interface Gi0/2
+ ip address 10.36.7.2 255.255.255.252
+ no shutdown
+ exit
+interface Loopback0
+ ip address 172.16.36.1 255.255.255.255
+ exit
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.0.0 0.255.255.255 area 0
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+logging buffered 16384 informational
+service timestamps log datetime msec
+end

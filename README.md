@@ -1,6 +1,16 @@
-# CCNP ENCOR & ENARSI — EVE-NG Learning Academy
+# CCNP ENCOR & ENARSI — EVE-NG Learning Academy 2.0
 
 An English-language, hands-on learning environment designed to help you practice technical terminology and scenario-based tasks in the language of the Cisco exams. EVE-NG is the supported lab platform.
+
+## Academy 2.0 — recommended track
+
+**[Open the new Academy 2.0](academy-v2/README.md)** · [230 exercise catalog](academy-v2/LAB-CATALOG.md) · [Blueprint coverage](academy-v2/BLUEPRINT.md)
+
+230 new English exercises with 121 injected-fault variants, including 30 timed replays and 10 capstones, using lightweight prebuilt EVE-NG topologies. Guided and feature-dependent exercises are marked. See the validation guide for live-test requirements.
+
+## Original chapter-based track (111 legacy exercises)
+
+The original 111 exercises remain available for revision. Wireless chapters 17–21 are optional enrichment, not part of ENCOR v1.2.
 
 ## Getting started
 

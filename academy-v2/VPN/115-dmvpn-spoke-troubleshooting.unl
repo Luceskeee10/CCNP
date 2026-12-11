@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<lab name="115-dmvpn-spoke-troubleshooting" id="8dcb98a0-63c3-5a56-af02-7c64b6f6d204" version="1" author="CCNP Academy 2.0" description="115-dmvpn-spoke-troubleshooting">
+  <topology>
+    <nodes>
+      <node id="1" name="R1" type="qemu" template="vios" left="180" top="100" icon="Router.png" console="telnet" delay="0" config="1" image="vios-router" cpu="1" ram="512" ethernet="4" uuid="d6a78b46-1e28-5b00-beb7-fc15765c517b">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="1" />
+      </node>
+      <node id="2" name="R2" type="qemu" template="vios" left="430" top="100" icon="Router.png" console="telnet" delay="0" config="1" image="vios-router" cpu="1" ram="512" ethernet="4" uuid="6e6907ac-2381-538d-83cc-8e5a84db1ea0">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="1" />
+        <interface id="1" name="Gi0/1" type="ethernet" network_id="2" />
+        <interface id="2" name="Gi0/2" type="ethernet" network_id="3" />
+      </node>
+      <node id="3" name="R3" type="qemu" template="vios" left="180" top="330" icon="Router.png" console="telnet" delay="0" config="1" image="vios-router" cpu="1" ram="512" ethernet="4" uuid="0dd59a5b-e041-56c8-a476-1c367a100a07">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="2" />
+      </node>
+      <node id="4" name="R4" type="qemu" template="vios" left="430" top="330" icon="Router.png" console="telnet" delay="0" config="1" image="vios-router" cpu="1" ram="512" ethernet="4" uuid="ad238032-f90c-54d4-819a-bb1dd5f69fb8">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="3" />
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="R1-R2-1" visibility="0" left="0" top="0" icon="lan.png" />
+      <network id="2" type="bridge" name="R2-R3-2" visibility="0" left="0" top="0" icon="lan.png" />
+      <network id="3" type="bridge" name="R2-R4-3" visibility="0" left="0" top="0" icon="lan.png" />
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgUjEKbm8gaXAgZG9tYWluLWxvb2t1cAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8wCiBpcCBhZGRyZXNzIDEwLjExNS4xLjEgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgpleGl0CmludGVyZmFjZSBMb29wYmFjazAKIGlwIGFkZHJlc3MgMTcyLjE2LjExNS4xIDI1NS4yNTUuMjU1LjI1NQpleGl0CnJvdXRlciBvc3BmIDEKIHJvdXRlci1pZCAxLjEuMS4xCiBuZXR3b3JrIDEwLjExNS4wLjAgMC4wLjI1NS4yNTUgYXJlYSAwCiBuZXR3b3JrIDE3Mi4xNi4xMTUuMCAwLjAuMC4yNTUgYXJlYSAwCiBwYXNzaXZlLWludGVyZmFjZSBMb29wYmFjazAKZXhpdAppbnRlcmZhY2UgVHVubmVsMAogaXAgYWRkcmVzcyAxOTIuMC4yLjEgMjU1LjI1NS4yNTUuMAogaXAgbmhycCBuZXR3b3JrLWlkIDEwMAogaXAgbmhycCBtYXAgbXVsdGljYXN0IGR5bmFtaWMKIHR1bm5lbCBzb3VyY2UgTG9vcGJhY2swCiB0dW5uZWwgbW9kZSBncmUgbXVsdGlwb2ludAogdHVubmVsIGtleSAxMDAKZXhpdAplbmQK</config>
+      <config id="2">aG9zdG5hbWUgUjIKbm8gaXAgZG9tYWluLWxvb2t1cAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8wCiBpcCBhZGRyZXNzIDEwLjExNS4xLjIgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgpleGl0CmludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzEKIGlwIGFkZHJlc3MgMTAuMTE1LjIuMSAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCmV4aXQKaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMgogaXAgYWRkcmVzcyAxMC4xMTUuMy4xIDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KZXhpdAppbnRlcmZhY2UgTG9vcGJhY2swCiBpcCBhZGRyZXNzIDE3Mi4xNi4xMTUuMiAyNTUuMjU1LjI1NS4yNTUKZXhpdApyb3V0ZXIgb3NwZiAxCiByb3V0ZXItaWQgMi4yLjIuMgogbmV0d29yayAxMC4xMTUuMC4wIDAuMC4yNTUuMjU1IGFyZWEgMAogbmV0d29yayAxNzIuMTYuMTE1LjAgMC4wLjAuMjU1IGFyZWEgMAogcGFzc2l2ZS1pbnRlcmZhY2UgTG9vcGJhY2swCmV4aXQKZW5kCg==</config>
+      <config id="3">aG9zdG5hbWUgUjMKbm8gaXAgZG9tYWluLWxvb2t1cAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8wCiBpcCBhZGRyZXNzIDEwLjExNS4yLjIgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgpleGl0CmludGVyZmFjZSBMb29wYmFjazAKIGlwIGFkZHJlc3MgMTcyLjE2LjExNS4zIDI1NS4yNTUuMjU1LjI1NQpleGl0CnJvdXRlciBvc3BmIDEKIHJvdXRlci1pZCAzLjMuMy4zCiBuZXR3b3JrIDEwLjExNS4wLjAgMC4wLjI1NS4yNTUgYXJlYSAwCiBuZXR3b3JrIDE3Mi4xNi4xMTUuMCAwLjAuMC4yNTUgYXJlYSAwCiBwYXNzaXZlLWludGVyZmFjZSBMb29wYmFjazAKZXhpdAppbnRlcmZhY2UgVHVubmVsMAogaXAgYWRkcmVzcyAxOTIuMC4yLjMgMjU1LjI1NS4yNTUuMAogaXAgbmhycCBuZXR3b3JrLWlkIDEwMAogaXAgbmhycCBtYXAgMTkyLjAuMi4xIDE3Mi4xNi4xMTUuMQogaXAgbmhycCBtYXAgbXVsdGljYXN0IDE3Mi4xNi4xMTUuMQogaXAgbmhycCBuaHMgMTkyLjAuMi4xCiB0dW5uZWwgc291cmNlIExvb3BiYWNrMAogdHVubmVsIG1vZGUgZ3JlIG11bHRpcG9pbnQKIHR1bm5lbCBrZXkgMTAwCmV4aXQKZW5kCg==</config>
+      <config id="4">aG9zdG5hbWUgUjQKbm8gaXAgZG9tYWluLWxvb2t1cAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8wCiBpcCBhZGRyZXNzIDEwLjExNS4zLjIgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgpleGl0CmludGVyZmFjZSBMb29wYmFjazAKIGlwIGFkZHJlc3MgMTcyLjE2LjExNS40IDI1NS4yNTUuMjU1LjI1NQpleGl0CnJvdXRlciBvc3BmIDEKIHJvdXRlci1pZCA0LjQuNC40CiBuZXR3b3JrIDEwLjExNS4wLjAgMC4wLjI1NS4yNTUgYXJlYSAwCiBuZXR3b3JrIDE3Mi4xNi4xMTUuMCAwLjAuMC4yNTUgYXJlYSAwCiBwYXNzaXZlLWludGVyZmFjZSBMb29wYmFjazAKZXhpdAppbnRlcmZhY2UgVHVubmVsMAogaXAgYWRkcmVzcyAxOTIuMC4yLjQgMjU1LjI1NS4yNTUuMAogaXAgbmhycCBuZXR3b3JrLWlkIDEwMAogaXAgbmhycCBtYXAgMTkyLjAuMi4xIDE3Mi4xNi4xMTUuMQogaXAgbmhycCBtYXAgbXVsdGljYXN0IDE3Mi4xNi4xMTUuMQogaXAgbmhycCBuaHMgMTkyLjAuMi4xCiB0dW5uZWwgc291cmNlIExvb3BiYWNrMAogdHVubmVsIG1vZGUgZ3JlIG11bHRpcG9pbnQKIHR1bm5lbCBrZXkgMTAwCmV4aXQKaW50ZXJmYWNlIFR1bm5lbDAKIG5vIGlwIG5ocnAgbmhzIDE5Mi4wLjIuMQpleGl0CmVuZAo=</config>
+    </configs>
+  </objects>
+</lab>

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<lab name="221-campus-root-trunks-capstone" id="b1240ff0-e0b7-5c72-9fa2-404f6cd26ab7" version="1" author="CCNP Academy 2.0" description="221-campus-root-trunks-capstone">
+  <topology>
+    <nodes>
+      <node id="1" name="SW1" type="qemu" template="viosl2" left="180" top="100" icon="Switch.png" console="telnet" delay="0" config="1" image="viosl2-switch" cpu="1" ram="1024" ethernet="4" uuid="ec978fb1-1205-506b-9315-36c5e205ddfb">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="1" />
+        <interface id="1" name="Gi0/1" type="ethernet" network_id="2" />
+        <interface id="2" name="Gi0/2" type="ethernet" network_id="3" />
+        <interface id="3" name="Gi0/3" type="ethernet" network_id="5" />
+      </node>
+      <node id="2" name="SW2" type="qemu" template="viosl2" left="430" top="100" icon="Switch.png" console="telnet" delay="0" config="1" image="viosl2-switch" cpu="1" ram="1024" ethernet="4" uuid="6ce8eafb-8314-53de-af1e-fb49dcad5627">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="1" />
+        <interface id="1" name="Gi0/1" type="ethernet" network_id="2" />
+        <interface id="2" name="Gi0/2" type="ethernet" network_id="4" />
+      </node>
+      <node id="3" name="SW3" type="qemu" template="viosl2" left="310" top="330" icon="Switch.png" console="telnet" delay="0" config="1" image="viosl2-switch" cpu="1" ram="1024" ethernet="4" uuid="046d7dc9-8b76-567d-98e3-aaf87ddd7267">
+        <interface id="0" name="Gi0/0" type="ethernet" network_id="3" />
+        <interface id="1" name="Gi0/1" type="ethernet" network_id="4" />
+        <interface id="2" name="Gi0/2" type="ethernet" network_id="6" />
+      </node>
+      <node id="4" name="PC1" type="vpcs" template="vpcs" left="70" top="240" icon="Desktop.png" console="telnet" delay="0" config="0">
+        <interface id="0" name="eth0" type="ethernet" network_id="5" />
+      </node>
+      <node id="5" name="PC2" type="vpcs" template="vpcs" left="550" top="330" icon="Desktop.png" console="telnet" delay="0" config="0">
+        <interface id="0" name="eth0" type="ethernet" network_id="6" />
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="SW1-SW2-1" visibility="0" left="0" top="0" icon="lan.png" />
+      <network id="2" type="bridge" name="SW1-SW2-2" visibility="0" left="0" top="0" icon="lan.png" />
+      <network id="3" type="bridge" name="SW1-SW3-3" visibility="0" left="0" top="0" icon="lan.png" />
+      <network id="4" type="bridge" name="SW2-SW3-4" visibility="0" left="0" top="0" icon="lan.png" />
+      <network id="5" type="bridge" name="SW1-PC1-5" visibility="0" left="0" top="0" icon="lan.png" />
+      <network id="6" type="bridge" name="SW3-PC2-6" visibility="0" left="0" top="0" icon="lan.png" />
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgU1cxCm5vIGlwIGRvbWFpbi1sb29rdXAKdnRwIG1vZGUgdHJhbnNwYXJlbnQKdmxhbiAxMAp2bGFuIDIwCnZsYW4gMzAKZXhpdAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8wCiBzd2l0Y2hwb3J0IHRydW5rIGVuY2Fwc3VsYXRpb24gZG90MXEKIHN3aXRjaHBvcnQgbW9kZSB0cnVuawogbm8gc2h1dGRvd24KZXhpdAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xCiBzd2l0Y2hwb3J0IHRydW5rIGVuY2Fwc3VsYXRpb24gZG90MXEKIHN3aXRjaHBvcnQgbW9kZSB0cnVuawogbm8gc2h1dGRvd24KZXhpdAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8yCiBzd2l0Y2hwb3J0IHRydW5rIGVuY2Fwc3VsYXRpb24gZG90MXEKIHN3aXRjaHBvcnQgbW9kZSB0cnVuawogbm8gc2h1dGRvd24KZXhpdAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8zCiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzCiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDEwCiBzcGFubmluZy10cmVlIHBvcnRmYXN0CiBubyBzaHV0ZG93bgpleGl0CnNwYW5uaW5nLXRyZWUgbW9kZSByYXBpZC1wdnN0CnNwYW5uaW5nLXRyZWUgdmxhbiAxMCBwcmlvcml0eSA0MDk2CmludGVyZmFjZSByYW5nZSBHaTAvMCAtIDEKIGNoYW5uZWwtZ3JvdXAgMSBtb2RlIGFjdGl2ZQpleGl0CmludGVyZmFjZSBQb3J0LWNoYW5uZWwxCiBzd2l0Y2hwb3J0IG1vZGUgdHJ1bmsKIHN3aXRjaHBvcnQgdHJ1bmsgYWxsb3dlZCB2bGFuIDEwLDIwLDMwCmV4aXQKZW5kCg==</config>
+      <config id="2">aG9zdG5hbWUgU1cyCm5vIGlwIGRvbWFpbi1sb29rdXAKdnRwIG1vZGUgdHJhbnNwYXJlbnQKdmxhbiAxMAp2bGFuIDIwCnZsYW4gMzAKZXhpdAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8wCiBzd2l0Y2hwb3J0IHRydW5rIGVuY2Fwc3VsYXRpb24gZG90MXEKIHN3aXRjaHBvcnQgbW9kZSB0cnVuawogbm8gc2h1dGRvd24KZXhpdAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xCiBzd2l0Y2hwb3J0IHRydW5rIGVuY2Fwc3VsYXRpb24gZG90MXEKIHN3aXRjaHBvcnQgbW9kZSB0cnVuawogbm8gc2h1dGRvd24KZXhpdAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8yCiBzd2l0Y2hwb3J0IHRydW5rIGVuY2Fwc3VsYXRpb24gZG90MXEKIHN3aXRjaHBvcnQgbW9kZSB0cnVuawogbm8gc2h1dGRvd24KZXhpdApzcGFubmluZy10cmVlIG1vZGUgcmFwaWQtcHZzdApzcGFubmluZy10cmVlIHZsYW4gMjAgcHJpb3JpdHkgNDA5NgppbnRlcmZhY2UgcmFuZ2UgR2kwLzAgLSAxCiBjaGFubmVsLWdyb3VwIDEgbW9kZSBhY3RpdmUKZXhpdAppbnRlcmZhY2UgUG9ydC1jaGFubmVsMQogc3dpdGNocG9ydCBtb2RlIHRydW5rCiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiAxMCwyMCwzMApleGl0CmVuZAo=</config>
+      <config id="3">aG9zdG5hbWUgU1czCm5vIGlwIGRvbWFpbi1sb29rdXAKdnRwIG1vZGUgdHJhbnNwYXJlbnQKdmxhbiAxMAp2bGFuIDIwCnZsYW4gMzAKZXhpdAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8wCiBzd2l0Y2hwb3J0IHRydW5rIGVuY2Fwc3VsYXRpb24gZG90MXEKIHN3aXRjaHBvcnQgbW9kZSB0cnVuawogbm8gc2h1dGRvd24KZXhpdAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xCiBzd2l0Y2hwb3J0IHRydW5rIGVuY2Fwc3VsYXRpb24gZG90MXEKIHN3aXRjaHBvcnQgbW9kZSB0cnVuawogbm8gc2h1dGRvd24KZXhpdAppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8yCiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzCiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDEwCiBzcGFubmluZy10cmVlIHBvcnRmYXN0CiBubyBzaHV0ZG93bgpleGl0CnNwYW5uaW5nLXRyZWUgbW9kZSByYXBpZC1wdnN0CnNwYW5uaW5nLXRyZWUgdmxhbiAxMCBwcmlvcml0eSAwCmludGVyZmFjZSByYW5nZSBHaTAvMCAtIDEKIHN3aXRjaHBvcnQgdHJ1bmsgYWxsb3dlZCB2bGFuIDIwLDMwCmV4aXQKZW5kCg==</config>
+    </configs>
+  </objects>
+</lab>

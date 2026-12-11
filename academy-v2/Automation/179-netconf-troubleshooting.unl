@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<lab name="179-netconf-troubleshooting" id="8f83a19c-1ca0-5594-910e-6ca37a45cbf7" version="1" author="CCNP Academy 2.0" description="179-netconf-troubleshooting">
+  <topology>
+    <nodes>
+      <node id="1" name="XE1" type="qemu" template="c8000v" left="180" top="150" icon="Router.png" console="telnet" delay="0" config="1" image="c8000v-17.06.03" cpu="2" ram="4096" ethernet="4" uuid="a5e33509-16c5-52ab-89f5-86628d9fcfc5">
+        <interface id="0" name="Gi1" type="ethernet" network_id="1" />
+      </node>
+      <node id="2" name="XE2" type="qemu" template="c8000v" left="430" top="150" icon="Router.png" console="telnet" delay="0" config="1" image="c8000v-17.06.03" cpu="2" ram="4096" ethernet="4" uuid="6b3334a3-120b-57c3-bfba-082fcb3dfa80">
+        <interface id="0" name="Gi1" type="ethernet" network_id="1" />
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="XE1-XE2-1" visibility="0" left="0" top="0" icon="lan.png" />
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgWEUxCm5vIGlwIGRvbWFpbi1sb29rdXAKaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDEKIGlwIGFkZHJlc3MgMTAuMTc5LjEuMSAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCmV4aXQKaW50ZXJmYWNlIExvb3BiYWNrMAogaXAgYWRkcmVzcyAxNzIuMTYuMTc5LjEgMjU1LjI1NS4yNTUuMjU1CmV4aXQKaXAgZG9tYWluLW5hbWUgYWNhZGVteS50ZXN0CnVzZXJuYW1lIGxhYmFkbWluIHByaXZpbGVnZSAxNSBzZWNyZXQgTEFCLU9OTFktUEFTUwppcCBodHRwIHNlY3VyZS1zZXJ2ZXIKaXAgaHR0cCBhdXRoZW50aWNhdGlvbiBsb2NhbApyZXN0Y29uZgpuZXRjb25mLXlhbmcKbGluZSB2dHkgMCA0CiBsb2dpbiBsb2NhbAogdHJhbnNwb3J0IGlucHV0IHNzaApleGl0Cm5vIG5ldGNvbmYteWFuZwplbmQK</config>
+      <config id="2">aG9zdG5hbWUgWEUyCm5vIGlwIGRvbWFpbi1sb29rdXAKaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDEKIGlwIGFkZHJlc3MgMTAuMTc5LjEuMiAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCmV4aXQKaW50ZXJmYWNlIExvb3BiYWNrMAogaXAgYWRkcmVzcyAxNzIuMTYuMTc5LjIgMjU1LjI1NS4yNTUuMjU1CmV4aXQKZW5kCg==</config>
+    </configs>
+  </objects>
+</lab>

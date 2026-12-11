@@ -1,41 +1,44 @@
 # CCNP ENCOR & ENARSI — EVE-NG Learning Academy
 
-Nederlandstalige leeromgeving met Engelstalige technische termen. EVE-NG is de enige ondersteunde labomgeving.
+An English-language, hands-on learning environment designed to help you practice technical terminology and scenario-based tasks in the language of the Cisco exams. EVE-NG is the supported lab platform.
 
-## Direct beginnen
+## Getting started
 
-1. Start EVE-NG en controleer IOSv en IOSvL2.
-2. Download [ENCOR import ZIP](eve-ng/CCNP-ENCOR-EVE.zip) of [ENARSI import ZIP](eve-ng/CCNP-ENARSI-EVE.zip) via GitHub (Download raw file).
-3. In EVE-NG kies **Import lab** en selecteer de ZIP. Pak deze niet eerst uit.
-4. Open één lab, start de nodes, controleer **Startup-configs** en voer de VPCS-configuraties uit.
-5. Open de [complete labcatalogus met alle 111 opdrachtfiches](eve-ng/LABCATALOGUS.md). Kies het hoofdstuk en de variant. Alle relevante IP-adressen, interfaces, doelstellingen, scenario’s en verificatiecriteria staan op de opdrachtpagina.
+1. Start EVE-NG and verify IOSv and IOSvL2.
+2. Download the [ENCOR import ZIP](eve-ng/CCNP-ENCOR-EVE.zip) or [ENARSI import ZIP](eve-ng/CCNP-ENARSI-EVE.zip) using GitHub's Download raw file option.
+3. In EVE-NG, select **Import lab**, then select the ZIP without extracting it.
+4. Open one lab, start the nodes, check **Startup-configs**, and apply the VPCS configurations.
+5. Open the [complete lab catalog with all 111 task workbooks](eve-ng/LAB-CATALOG.md). Select the chapter and lab variant. All relevant IP addresses, interfaces, objectives, scenarios and verification criteria are on the task page.
 
-| Pakket | Onderwerpen | UNL-bestanden |
+| Package | Topics | UNL files |
 |---|---:|---:|
 | ENCOR | 29 | 87 |
-| ENARSI uitbreiding | 8 | 24 |
-| Totaal | 37 | 111 |
+| ENARSI extension | 8 | 24 |
+| Total | 37 | 111 |
 
-Elke map bevat een vooraf gemaakte topologie, SVG-netwerktekening, poortmapping, configuratiebestanden en drie oefenvarianten. Configuration en Challenge starten met een basisconfiguratie; Troubleshooting bevat voor de ondersteunde scenario's een geïnjecteerde fout. Overige scenario's zijn expliciet begeleide opdrachten, geen werkende fout-snapshot. Dit is geen garantie op volledige examendekking.
+Each folder includes a prebuilt topology, SVG network diagram, interface mapping, configuration files and three exercise variants. Configuration and Challenge start with a baseline configuration; Troubleshooting contains an injected fault for supported scenarios. Other scenarios are explicitly guided exercises rather than preconfigured fault snapshots. This does not guarantee full exam coverage.
 
-## Imageprofiel
+## Image profile
 
-| Rol | EVE mapnaam | Template |
+| Role | EVE folder name | Template |
 |---|---|---|
 | Router | vios-router | vios |
 | Switch | viosl2-switch | viosl2 |
-| Host | ingebouwde VPCS | vpcs |
-| IOS-XE verdieping (optioneel) | c8000v-17.06.03 | c8000v |
-| IOS-XE alternatief (optioneel) | csr1000vng-universalk9.17.03.05 | csr1000vng |
+| Host | Built-in VPCS | vpcs |
+| IOS-XE advanced practice (optional) | c8000v-17.06.03 | c8000v |
+| IOS-XE alternative (optional) | csr1000vng-universalk9.17.03.05 | csr1000vng |
 
-De ZIPs gebruiken de lichte IOSv/IOSvL2-images, zodat ze passen op een 32 GB laptop en binnen zeven netwerkapparaten per lab. Gebruik rechtmatig verkregen images. CSR en Catalyst zijn optionele handmatige vervangers voor afzonderlijke IOS-XE-opdrachten; hun interfacebenamingen verschillen. Geen vendor-images inbegrepen.
+The ZIPs use lightweight IOSv/IOSvL2 images to suit a 32 GB laptop and remain within seven network devices per lab. Use legally obtained images. CSR and Catalyst are optional manual replacements for individual IOS-XE exercises; their interface names differ. No vendor images are included.
 
-- [Installatie en import](eve-ng/INSTALLATIE.md)
-- [Studievoortgang ENCOR](tracking/progress.csv)
-- [Studievoortgang ENARSI](eve-ng/ENARSI-progress.csv)
-- [Complete labcatalogus](eve-ng/LABCATALOGUS.md)
-- [Eindopdracht](FINAL-CAPSTONE.md)
+- [Installation and import guide](eve-ng/INSTALLATION.md)
+- [ENCOR progress tracker](tracking/progress.csv)
+- [ENARSI progress tracker](eve-ng/ENARSI-progress.csv)
+- [Complete lab catalog](eve-ng/LAB-CATALOG.md)
+- [Final capstone](FINAL-CAPSTONE.md)
+- [Study plan](docs/PLANNING.md)
+- [Troubleshooting workflow](docs/TROUBLESHOOTING.md)
+- [Image compatibility](docs/IMAGE_COMPATIBILITY.md)
 
-## Status en beperkingen
+## Status and limitations
 
-XML, links, configuratie-encoding en ZIP-structuur zijn offline gevalideerd. De labs zijn niet live gestart op een EVE-NG server; controleer startup-configs en image-specifieke CLI-ondersteuning. VPCS IPs worden handmatig ingesteld. Wireless RF/roaming, echte SD-Access/SD-WAN en bepaalde security- en automationfeatures vragen aanvullende appliances of sandboxes. De ENARSI-uitbreiding is een basisset, geen volledige ENARSI-cursus.
+XML, links, configuration encoding and ZIP structure have been validated offline. The labs have not been started on a live EVE-NG server; verify startup configurations and image-specific CLI support. VPCS IP addresses must be set manually. Wireless RF/roaming, actual SD-Access/SD-WAN and certain security and automation features require additional appliances or sandboxes. The ENARSI extension is a foundational set, not a complete ENARSI course.

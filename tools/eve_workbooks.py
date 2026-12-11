@@ -30,7 +30,7 @@ def main():
     data=json.loads((ROOT/'data/eve-assignments.json').read_text())
     allfolders=sorted((ROOT/'eve-ng/ENCOR').iterdir())+sorted((ROOT/'eve-ng/ENARSI').iterdir())
     assert len(allfolders)==len(data)==37
-    index=['# CCNP labcatalogus','', '| Track | Hoofdstuk | Configuration | Troubleshooting | Challenge |','|---|---|---|---|---|']
+    index=['# CCNP Lab Catalog','', '| Track | Chapter | Configuration | Troubleshooting | Challenge |','|---|---|---|---|---|']
     for i,(folder,assignment) in enumerate(zip(allfolders,data),1):
         title,config,ts,challenge,commands,success=assignment
         xml=ET.parse(folder/'Configuration.unl');nodes=xml.findall('./topology/nodes/node')
@@ -58,98 +58,98 @@ def main():
             def val(n,p):
                 if (n,p) in addresses:return addresses[n,p][0]
                 if n in pclist:return pclist[n][0].split('/')[0]
-                return 'L2 / geen IP'
+                return 'L2 / no IP'
             ports.append(f'| {k} | {a} {pa} | {b} {pb} | {val(a,pa)} | {val(b,pb)} |')
-        ips=['| Device | Interface | IPv4-adres | Mask |','|---|---|---|---|']
+        ips=['| Device | Interface | IPv4 address | Mask |','|---|---|---|---|']
         for (n,p),(ip,mask) in addresses.items():ips.append(f'| {n} | {p} | {ip} | {mask} |')
         pc=['| Host | IP/prefix | Gateway |','|---|---|---|']+[f'| {n} | {ip} | {gw} |' for n,(ip,gw) in pclist.items()]
-        tables='\n'.join(ports)+'\n\n### Router- en loopbackadressen\n\n'+'\n'.join(ips)+('\n\n### VPCS\n\n'+'\n'.join(pc)+'\n\nVoer per host `ip ADRES/PREFIX GATEWAY` en `save` uit.' if pclist else '\n\nGeen VPCS in deze topologie.')
+        tables='\n'.join(ports)+'\n\n### Router and loopback addresses\n\n'+'\n'.join(ips)+('\n\n### VPCS\n\n'+'\n'.join(pc)+'\n\nFor each host, enter `ip ADDRESS/PREFIX GATEWAY` and `save`.' if pclist else '\n\nNo VPCS in this topology.')
         if 17<=i<=21:
-            tables+='\n\n**Handmatige bekabelde voorbereiding:** op SW1 Gi0/0 trunk; VLAN 10 access op Gi0/1, VLAN 20 access op Gi0/2. Op R1 Gi0/0 no shutdown; subinterfaces .10 en .20 met encapsulation dot1Q VLAN-ID en bovenstaande IP’s. Dit is doelconfig, niet automatisch aanwezig.'
-        if i==15:tables+='\n\n**HSRP doel-IP:** wijzig R1 .1 naar .2, R2 .3 op VLAN10/20; virtuele .1. De tabel toont de oorspronkelijke startconfig.'
+            tables+='\n\n**Manual wired setup:** configure SW1 Gi0/0 as a trunk; VLAN 10 access on Gi0/1 and VLAN 20 access on Gi0/2. On R1 Gi0/0 use no shutdown; configure subinterfaces .10 and .20 with encapsulation dot1Q VLAN-ID and the IP addresses above. This is the target configuration, not automatically preconfigured.'
+        if i==15:tables+='\n\n**HSRP target IPs:** change R1 .1 to .2, R2 .3 on VLAN10/20; virtual .1. The table shows the original startup configuration.'
         if i==10:
-            tables+='\n\n### IPv6-doelplanning\n\n| Link | A IPv6 | B IPv6 |\n|---|---|---|\n'
+            tables+='\n\n### IPv6 addressing plan\n\n| Link | A IPv6 | B IPv6 |\n|---|---|---|\n'
             for k,ends in nets.items():
                 if not any(n.startswith('PC') for n,p in ends):
                     tables+=f'| {k} | {ends[0][0]} 2001:db8:10:{k}::1/64 | {ends[1][0]} 2001:db8:10:{k}::2/64 |\n'
-            tables+='\nLoopback0 R1–R5: 2001:db8:10:100::1 t/m ::5 /128.'
+            tables+='\nLoopback0 R1–R5: 2001:db8:10:100::1 through ::5 /128.'
         preset=(folder/'FAULT-SOLUTION.md').exists()
         track=folder.parent.name;number=i if i<=29 else i-29
         links=[]
         for j,(variant,task) in enumerate(zip(variants,[config,ts,challenge]),1):
             file=f'{j:02d}-{variant.lower()}.md';links.append(f'[{variant}]({file})')
-            prep='Importeer de hieronder gelinkte UNL, start de nodes en controleer de basisconfiguratie.'
+            prep='Import the linked UNL below, start the nodes and verify the baseline configuration.'
             if variant=='Troubleshooting':
-                prep+= ' Deze variant heeft een ingebouwde fout. Kijk pas na diagnose in FAULT-SOLUTION.md.' if preset else ' Deze variant is een begeleide oefening: bouw eerst de Configuration-opdracht en breng de genoemde fout aan in een kopie; laat indien mogelijk iemand anders de fout aanbrengen.'
-            if variant=='Challenge':prep+=' Deze variant start vanaf basisconfiguratie; voltooi eerst de Configuration-eisen, tenzij de opdracht een alternatief ontwerp noemt.'
-            checks='\n'.join(f'- [ ] `{x}`: noteer relevante output.' for x in commands.split(';'))
+                prep+= ' This variant contains an injected fault. Do not open FAULT-SOLUTION.md until after diagnosis.' if preset else ' This variant is a guided exercise: complete the Configuration lab first and introduce the specified fault in a copy; have someone else inject the fault if possible.'
+            if variant=='Challenge':prep+=' This variant starts from the baseline configuration; complete the Configuration requirements first unless the task specifies an alternative design.'
+            checks='\n'.join(f'- [ ] `{x}`: record relevant output.' for x in commands.split(';'))
             text=f"""# {track} {number:02d}.{j} — {title} | {variant}
 
-**Duur:** {45 if j==1 else 30 if j==2 else 60} minuten (richttijd) · **Lab:** [{variant}.unl]({variant}.unl)
+**Duration:** {45 if j==1 else 30 if j==2 else 60} minutes (suggested) · **Lab:** [{variant}.unl]({variant}.unl)
 
-## Scenario en opdracht
+## Scenario and Task
 
-Je beheert een geïsoleerd enterprise-oefennetwerk. {task}
+You are managing an isolated enterprise practice network. {task}
 
-## Voorbereiding
+## Preparation
 
 1. {prep}
-2. Controleer de imagekeuze en alle benodigde interfaces met `show ip interface brief` of `show interfaces status`.
-3. Indien startup-config ontbreekt: gebruik [configs/{variant}](configs/{variant}) en sla de configuratie op. Voor VPCS gebruik de onderstaande adressen.
-4. Noteer uitgangssituatie, wijzig alleen de benodigde devices en houd consoletoegang open.
+2. Verify the selected image and all required interfaces using `show ip interface brief` or `show interfaces status`.
+3. If the startup configuration is missing, use [configs/{variant}](configs/{variant}) and save the configuration. For VPCS, use the addresses below.
+4. Record the initial state, modify only the necessary devices and keep console access available.
 
-## Netwerktekening
+## Network Diagram
 
-![Netwerktopologie](topology.svg)
+![Network Topology](topology.svg)
 
-## Interface- en IP-plan
+## Interface and IP Addressing Plan
 
 {tables}
 
-## Uitvoering
+## Execution
 
-- [ ] Controleer de fysieke/logische links en lokale IP-connectiviteit.
-- [ ] Voer de eisen uit **Scenario en opdracht** in volgorde uit; maak vóór een wijziging een kopie van je werkende config.
-- [ ] Leg een voorspelling vast (route, poortrol, neighbor of policy-resultaat) en vergelijk met de uitkomst.
-- [ ] Test de normale en afwijkende situatie; herstel iedere tijdelijke fout.
+- [ ] Verify physical/logical links and local IP connectivity.
+- [ ] Complete the requirements in **Scenario and Task** in order; save a copy of your working configuration before making changes.
+- [ ] Record a prediction (route, port role, neighbor or policy result) and compare it with the actual outcome.
+- [ ] Test normal and abnormal conditions; reverse every temporary fault.
 
-## Verificatie en acceptatie
+## Verification and Acceptance
 
 {checks}
 
-**Geslaagd wanneer:** {success}
+**Pass criteria:** {success}
 
-## In te leveren bij jezelf
+## Self-Assessment Deliverables
 
-| Bewijs | Ingevuld |
+| Evidence | Completed |
 |---|---|
-| Gebruikte image en versie | |
-| Begintoestand / symptoom | |
-| Belangrijkste configuratiewijziging | |
-| Show-output of pingbewijs vóór/na | |
-| Root cause / ontwerpkeuze | |
-| Zelfscore /10 | |
+| Image and version used | |
+| Initial state / symptom | |
+| Key configuration change | |
+| Show command output or ping evidence before/after | |
+| Root cause / design decision | |
+| Self-score /10 | |
 
-Score: 4 punten correcte eisen, 3 verificatiebewijs, 2 analyse, 1 herstel/documentatie. Bij 8/10 geslaagd.
+Scoring: 4 points for meeting requirements, 3 for verification evidence, 2 for analysis, 1 for recovery/documentation. Pass at 8/10.
 
-## Oplossingen (pas achteraf)
+## Solutions (review only after completion)
 
-[Referentieconfiguratie](configs/Solution) — bij begeleide onderwerpen is dit alleen de basisconfiguratie, niet een volledig antwoord. {'[Ingebouwde fout](FAULT-SOLUTION.md) — spoiler.' if preset else 'Geen ingebouwde fout; gebruik de scenario-eisen en acceptatiecriteria.'}
+[Reference configuration](configs/Solution) — for guided topics, this is only the baseline configuration, not a complete solution. {'[Injected fault](FAULT-SOLUTION.md) — spoiler.' if preset else 'No injected fault; use the scenario requirements and acceptance criteria.'}
 
-[Terug naar hoofdstuk](README.md)
+[Back to chapter](README.md)
 """
             (folder/file).write_text(text)
         overview=f"""# {track} {number:02d} — {title}
 
-![Netwerktopologie](topology.svg)
+![Network Topology](topology.svg)
 
-## Opdrachten
+## Lab Tasks
 
-| Lab | Opdrachtfiche | Startbestand |
+| Lab | Task Workbook | Starting File |
 |---|---|---|
-"""+'\n'.join(f'| {j} | {l} | [{v}.unl]({v}.unl) |' for j,(l,v) in enumerate(zip(links,variants),1))+f'\n\n## IP- en interfaceplan\n\n{tables}\n\n## Evaluatie\n\n{success}\n\n[Terug naar labcatalogus](../../LABCATALOGUS.md)\n'
+"""+'\n'.join(f'| {j} | {l} | [{v}.unl]({v}.unl) |' for j,(l,v) in enumerate(zip(links,variants),1))+f'\n\n## IP and Interface Plan\n\n{tables}\n\n## Assessment\n\n{success}\n\n[Back to lab catalog](../../LAB-CATALOG.md)\n'
         (folder/'README.md').write_text(overview)
         rel=folder.relative_to(ROOT/'eve-ng').as_posix()
         index.append(f'| {track} | [{number:02d} {title}]({rel}/README.md) | [Start]({rel}/01-configuration.md) | [Start]({rel}/02-troubleshooting.md) | [Start]({rel}/03-challenge.md) |')
-    (ROOT/'eve-ng/LABCATALOGUS.md').write_text('\n'.join(index)+'\n')
+    (ROOT/'eve-ng/LAB-CATALOG.md').write_text('\n'.join(index)+'\n')
 if __name__=='__main__':main()

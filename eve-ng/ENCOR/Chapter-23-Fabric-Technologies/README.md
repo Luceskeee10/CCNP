@@ -1,16 +1,16 @@
-# ENCOR 23 — Fabric underlay (begeleid)
+# ENCOR 23 — Fabric Underlay (Guided)
 
-![Netwerktopologie](topology.svg)
+![Network Topology](topology.svg)
 
-## Opdrachten
+## Lab Tasks
 
-| Lab | Opdrachtfiche | Startbestand |
+| Lab | Task Workbook | Starting File |
 |---|---|---|
 | 1 | [Configuration](01-configuration.md) | [Configuration.unl](Configuration.unl) |
 | 2 | [Troubleshooting](02-troubleshooting.md) | [Troubleshooting.unl](Troubleshooting.unl) |
 | 3 | [Challenge](03-challenge.md) | [Challenge.unl](Challenge.unl) |
 
-## IP- en interfaceplan
+## IP and Interface Plan
 
 | Link | A | B | IP A | IP B |
 |---:|---|---|---|---|
@@ -19,9 +19,9 @@
 | 3 | UNDERLAY1 Gi0/1 | CLIENT1 eth0 | 10.23.3.1 | 10.23.3.2 |
 | 4 | UNDERLAY3 Gi0/1 | CLIENT2 eth0 | 10.23.4.1 | 10.23.4.2 |
 
-### Router- en loopbackadressen
+### Router and loopback addresses
 
-| Device | Interface | IPv4-adres | Mask |
+| Device | Interface | IPv4 address | Mask |
 |---|---|---|---|
 | UNDERLAY1 | Gi0/0 | 10.23.1.1 | 255.255.255.252 |
 | UNDERLAY1 | Gi0/1 | 10.23.3.1 | 255.255.255.252 |
@@ -40,10 +40,10 @@
 | CLIENT1 | 10.23.3.2/30 | 10.23.3.1 |
 | CLIENT2 | 10.23.4.2/30 | 10.23.4.1 |
 
-Voer per host `ip ADRES/PREFIX GATEWAY` en `save` uit.
+For each host, enter `ip ADDRESS/PREFIX GATEWAY` and `save`.
 
-## Evaluatie
+## Assessment
 
-Client reachability in gewone IP-underlay; geen echte SD-Access/SD-WAN emulatie.
+Client reachability over conventional IP underlay; no actual SD-Access/SD-WAN emulation.
 
-[Terug naar labcatalogus](../../LABCATALOGUS.md)
+[Back to lab catalog](../../LAB-CATALOG.md)

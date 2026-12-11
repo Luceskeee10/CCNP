@@ -1,9 +1,9 @@
-# Image-compatibiliteit
+# Image Compatibility
 
-- **IOSvL2**: bruikbaar voor klassieke switching (STP, MST, trunks, EtherChannel). Functionaliteit verschilt per versie; check eerst `?`.
-- **IOSv / CSR1000v / C8000v**: bruikbaar voor veel L3-labs; performance en featurelicenties verschillen.
-- **IOL/IOU**: alleen als je rechtmatig toegang hebt; interface-indeling en ondersteunde commands kunnen afwijken.
-- **Built-in Ethernet Switch**: **niet** bruikbaar als volwaardig IOSvL2-alternatief voor STP/MST/LACP troubleshooten.
-- **Wireless**: met gewone IOSv-nodes kan je RF en echte AP roaming niet emuleren; gebruik het simulatie-/analysewerkblad met hardware of een geschikte WLC-labomgeving.
-- **SD-Access/SD-WAN**: reguliere IOSv-router-topologie toont hoogstens het underlay; geen volwaardige fabric. Gebruik Cisco labs/sandboxes.
-- **Ansible/REST**: lokaal Python-voorbeeld werkt zonder Cisco-image; SSH-netwerkautomatisering vraagt bereikbare network devices.
+- **IOSvL2:** suitable for traditional switching (STP, MST, trunks, EtherChannel). Feature support varies by release; check with `?` first.
+- **IOSv / CSR1000v / C8000v:** suitable for many Layer 3 labs; performance and feature licensing vary.
+- **IOL/IOU:** only use if you have legitimate access; interface layout and supported commands may differ.
+- **Built-in Ethernet Switch:** not a full IOSvL2 replacement for STP/MST/LACP troubleshooting.
+- **Wireless:** ordinary IOSv nodes cannot emulate RF or actual AP roaming; use the simulation/analysis worksheet with hardware or a suitable WLC lab environment.
+- **SD-Access/SD-WAN:** ordinary IOSv topologies demonstrate at most the underlay, not a complete fabric. Use Cisco labs or sandboxes.
+- **Ansible/REST:** the local Python example works without a Cisco image; SSH network automation requires reachable network devices.

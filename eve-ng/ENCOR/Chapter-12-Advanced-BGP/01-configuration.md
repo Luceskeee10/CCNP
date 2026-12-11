@@ -1,23 +1,23 @@
-# ENCOR 12.1 — BGP policy | Configuration
+# ENCOR 12.1 — BGP Policy | Configuration
 
-**Duur:** 45 minuten (richttijd) · **Lab:** [Configuration.unl](Configuration.unl)
+**Duration:** 45 minutes (suggested) · **Lab:** [Configuration.unl](Configuration.unl)
 
-## Scenario en opdracht
+## Scenario and Task
 
-Je beheert een geïsoleerd enterprise-oefennetwerk. Bouw eerst eBGP zoals hoofdstuk 11, nu met 10.12.x.x en 172.16.12.x. Maak op R2 inbound route-maps naar R3 en R4; local preference 200 via R3, 100 via R4 voor R5 Loopback0. Filter alleen een extra R5 Loopback10 198.51.100.5/32 inbound.
+You are managing an isolated enterprise practice network. Build eBGP as in Chapter 11, now using 10.12.x.x and 172.16.12.x. On R2, create inbound route maps for R3 and R4: local preference 200 via R3 and 100 via R4 for R5 Loopback0. Filter only an additional R5 Loopback10 198.51.100.5/32 inbound.
 
-## Voorbereiding
+## Preparation
 
-1. Importeer de hieronder gelinkte UNL, start de nodes en controleer de basisconfiguratie.
-2. Controleer de imagekeuze en alle benodigde interfaces met `show ip interface brief` of `show interfaces status`.
-3. Indien startup-config ontbreekt: gebruik [configs/Configuration](configs/Configuration) en sla de configuratie op. Voor VPCS gebruik de onderstaande adressen.
-4. Noteer uitgangssituatie, wijzig alleen de benodigde devices en houd consoletoegang open.
+1. Import the linked UNL below, start the nodes and verify the baseline configuration.
+2. Verify the selected image and all required interfaces using `show ip interface brief` or `show interfaces status`.
+3. If the startup configuration is missing, use [configs/Configuration](configs/Configuration) and save the configuration. For VPCS, use the addresses below.
+4. Record the initial state, modify only the necessary devices and keep console access available.
 
-## Netwerktekening
+## Network Diagram
 
-![Netwerktopologie](topology.svg)
+![Network Topology](topology.svg)
 
-## Interface- en IP-plan
+## Interface and IP Addressing Plan
 
 | Link | A | B | IP A | IP B |
 |---:|---|---|---|---|
@@ -27,9 +27,9 @@ Je beheert een geïsoleerd enterprise-oefennetwerk. Bouw eerst eBGP zoals hoofds
 | 4 | R3 Gi0/1 | R5 Gi0/0 | 10.12.4.1 | 10.12.4.2 |
 | 5 | R4 Gi0/1 | R5 Gi0/1 | 10.12.5.1 | 10.12.5.2 |
 
-### Router- en loopbackadressen
+### Router and loopback addresses
 
-| Device | Interface | IPv4-adres | Mask |
+| Device | Interface | IPv4 address | Mask |
 |---|---|---|---|
 | R1 | Gi0/0 | 10.12.1.1 | 255.255.255.252 |
 | R1 | Loopback0 | 172.16.12.1 | 255.255.255.255 |
@@ -47,39 +47,39 @@ Je beheert een geïsoleerd enterprise-oefennetwerk. Bouw eerst eBGP zoals hoofds
 | R5 | Gi0/1 | 10.12.5.2 | 255.255.255.252 |
 | R5 | Loopback0 | 172.16.12.5 | 255.255.255.255 |
 
-Geen VPCS in deze topologie.
+No VPCS in this topology.
 
-## Uitvoering
+## Execution
 
-- [ ] Controleer de fysieke/logische links en lokale IP-connectiviteit.
-- [ ] Voer de eisen uit **Scenario en opdracht** in volgorde uit; maak vóór een wijziging een kopie van je werkende config.
-- [ ] Leg een voorspelling vast (route, poortrol, neighbor of policy-resultaat) en vergelijk met de uitkomst.
-- [ ] Test de normale en afwijkende situatie; herstel iedere tijdelijke fout.
+- [ ] Verify physical/logical links and local IP connectivity.
+- [ ] Complete the requirements in **Scenario and Task** in order; save a copy of your working configuration before making changes.
+- [ ] Record a prediction (route, port role, neighbor or policy result) and compare it with the actual outcome.
+- [ ] Test normal and abnormal conditions; reverse every temporary fault.
 
-## Verificatie en acceptatie
+## Verification and Acceptance
 
-- [ ] `show ip bgp summary`: noteer relevante output.
-- [ ] `show ip bgp 172.16.12.5`: noteer relevante output.
-- [ ] `show route-map`: noteer relevante output.
-- [ ] `show ip prefix-list`: noteer relevante output.
+- [ ] `show ip bgp summary`: record relevant output.
+- [ ] `show ip bgp 172.16.12.5`: record relevant output.
+- [ ] `show route-map`: record relevant output.
+- [ ] `show ip prefix-list`: record relevant output.
 
-**Geslaagd wanneer:** R2 kiest R3 als next hop naar R5 /32; R5 testprefix is gefilterd; overige routes blijven.
+**Pass criteria:** R2 selects R3 as next hop toward R5 /32; the R5 test prefix is filtered; other routes remain available.
 
-## In te leveren bij jezelf
+## Self-Assessment Deliverables
 
-| Bewijs | Ingevuld |
+| Evidence | Completed |
 |---|---|
-| Gebruikte image en versie | |
-| Begintoestand / symptoom | |
-| Belangrijkste configuratiewijziging | |
-| Show-output of pingbewijs vóór/na | |
-| Root cause / ontwerpkeuze | |
-| Zelfscore /10 | |
+| Image and version used | |
+| Initial state / symptom | |
+| Key configuration change | |
+| Show command output or ping evidence before/after | |
+| Root cause / design decision | |
+| Self-score /10 | |
 
-Score: 4 punten correcte eisen, 3 verificatiebewijs, 2 analyse, 1 herstel/documentatie. Bij 8/10 geslaagd.
+Scoring: 4 points for meeting requirements, 3 for verification evidence, 2 for analysis, 1 for recovery/documentation. Pass at 8/10.
 
-## Oplossingen (pas achteraf)
+## Solutions (review only after completion)
 
-[Referentieconfiguratie](configs/Solution) — bij begeleide onderwerpen is dit alleen de basisconfiguratie, niet een volledig antwoord. [Ingebouwde fout](FAULT-SOLUTION.md) — spoiler.
+[Reference configuration](configs/Solution) — for guided topics, this is only the baseline configuration, not a complete solution. [Injected fault](FAULT-SOLUTION.md) — spoiler.
 
-[Terug naar hoofdstuk](README.md)
+[Back to chapter](README.md)

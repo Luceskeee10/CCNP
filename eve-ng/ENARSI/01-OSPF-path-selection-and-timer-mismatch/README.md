@@ -1,16 +1,16 @@
-# ENARSI 01 — OSPF cost en timers
+# ENARSI 01 — OSPF Cost and Timers
 
-![Netwerktopologie](topology.svg)
+![Network Topology](topology.svg)
 
-## Opdrachten
+## Lab Tasks
 
-| Lab | Opdrachtfiche | Startbestand |
+| Lab | Task Workbook | Starting File |
 |---|---|---|
 | 1 | [Configuration](01-configuration.md) | [Configuration.unl](Configuration.unl) |
 | 2 | [Troubleshooting](02-troubleshooting.md) | [Troubleshooting.unl](Troubleshooting.unl) |
 | 3 | [Challenge](03-challenge.md) | [Challenge.unl](Challenge.unl) |
 
-## IP- en interfaceplan
+## IP and Interface Plan
 
 | Link | A | B | IP A | IP B |
 |---:|---|---|---|---|
@@ -22,9 +22,9 @@
 | 6 | R4 Gi0/2 | R5 Gi0/1 | 10.30.6.1 | 10.30.6.2 |
 | 7 | R1 Gi0/2 | PC1 eth0 | 10.30.7.2 | 10.30.7.1 |
 
-### Router- en loopbackadressen
+### Router and loopback addresses
 
-| Device | Interface | IPv4-adres | Mask |
+| Device | Interface | IPv4 address | Mask |
 |---|---|---|---|
 | R1 | Gi0/0 | 10.30.1.1 | 255.255.255.252 |
 | R1 | Gi0/1 | 10.30.2.1 | 255.255.255.252 |
@@ -51,10 +51,10 @@
 |---|---|---|
 | PC1 | 10.30.7.1/30 | 10.30.7.2 |
 
-Voer per host `ip ADRES/PREFIX GATEWAY` en `save` uit.
+For each host, enter `ip ADDRESS/PREFIX GATEWAY` and `save`.
 
-## Evaluatie
+## Assessment
 
-Alle adjacencies FULL; route naar R5 via laagste totale cost.
+All required adjacencies are FULL; the route to R5 follows the lowest total cost.
 
-[Terug naar labcatalogus](../../LABCATALOGUS.md)
+[Back to lab catalog](../../LAB-CATALOG.md)

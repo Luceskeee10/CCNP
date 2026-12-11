@@ -1,298 +1,39 @@
 [
-  [
-    "ARP, MAC en CEF",
-    "Controleer PC1 in VLAN 10 en PC2 in VLAN 20; ping beide gateways en daarna PC2 vanaf PC1. Leeg op R1 de ARP-cache en vergelijk de eerste en tweede ping. Leg de L2- en L3-rewrite per hop uit.",
-    "PC2 kan zijn gateway niet bereiken; PC1 werkt nog. Lokaliseer de eerste plaats waar VLAN 20 ontbreekt en herstel uitsluitend het getroffen datapad.",
-    "Voeg VLAN 30 toe op SW4 Gi0/3 (extra VPCS indien gewenst), geef gateway 192.168.30.1/24 op R1 en bewijs dat de CEF-adjacency na verkeer wordt opgebouwd.",
-    "show mac address-table;show ip arp;show ip cef;show interfaces trunk",
-    "PC1 en PC2 kunnen elkaar bereiken; ARP en MAC-tabellen bevatten de verwachte adressen."
-  ],
-  [
-    "Rapid PVST+",
-    "Activeer rapid-pvst op alle switches. Maak SW1 root voor VLAN 10 met priority 4096 en SW2 root voor VLAN 20 met priority 4096. Noteer root, designated en alternate ports op alle switches.",
-    "Verkeer werkt, maar VLAN 10 kiest een andere root dan de vereiste SW1. Vind de oorzaak zonder redundant links te verwijderen; herstel SW1 als root.",
-    "Verhoog de STP-cost van SW3 Gi0/0 voor VLAN 10 zodat het alternatieve pad via SW4 de voorkeur krijgt. Meet het effect van een uitval en herstel voor VLAN 10 en 20.",
-    "show spanning-tree vlan 10;show spanning-tree vlan 20;show spanning-tree root",
-    "SW1 is root voor VLAN 10, SW2 voor VLAN 20; geen L2-loop en de PC-pings blijven werken na convergentie."
-  ],
-  [
-    "STP-bescherming",
-    "Activeer rapid-pvst. Maak SW1 root voor VLAN 10. Configureer root guard op SW1 Gi0/2; activeer PortFast en BPDU Guard op de accesspoorten SW3 Gi0/2 en SW4 Gi0/2. Leg uit waar loop guard wel en niet hoort.",
-    "Een redundante verbinding tussen SW1 en SW3 is niet beschikbaar. Controleer administratieve status en STP-status voordat je aanpassingen maakt. Herstel redundantie zonder beveiliging te verwijderen.",
-    "Maak SW1 root voor VLAN 10. Geef SW3 tijdelijk een lagere priority (0) dan SW1 terwijl SW1 Gi0/2 root guard heeft; controleer root-inconsistent op SW1 Gi0/2. Herstel SW3-priority. Verklaar verschil met BPDU Guard err-disabled en loop guard.",
-    "show spanning-tree inconsistentports;show interfaces status;show spanning-tree interface Gi0/2 detail",
-    "Root blijft SW1; accesspoorten zijn beveiligd en redundante links werken."
-  ],
-  [
-    "MST",
-    "Configureer op SW1–SW4 region CCNP, revision 1, instance 1 voor VLAN 10/20 en instance 2 voor VLAN 30/40. Maak SW1 root voor MSTI 1 en SW2 voor MSTI 2. Controleer regionale overeenstemming.",
-    "Eén switch behoort niet meer tot dezelfde MST-regio. Vergelijk naam, revision en VLAN-to-instance mapping; herstel de regio zonder de hele campus te resetten.",
-    "Voeg VLAN 50 toe aan MSTI 2 op alle vier switches, bewijs identieke mapping en test het wegvallen van SW1–SW2 Gi0/0.",
-    "show spanning-tree mst configuration;show spanning-tree mst;show spanning-tree mst 1",
-    "Alle switches hebben identieke regionparameters; verwachte roots per instance."
-  ],
-  [
-    "802.1Q en LACP",
-    "Maak op SW1 en SW2 Port-channel1 met Gi0/0 en Gi0/1, LACP active aan beide kanten, trunk met VLAN 10,20,30. Controleer beide members en test verkeer.",
-    "VLAN 20 is niet toegestaan op één kant van de bundel. Onderzoek trunk en Po1 aan beide zijden en herstel de vereiste allowed-lijst.",
-    "Test active/passive, daarna passive/passive: documenteer waarom de bundel niet vormt. Herstel active/passive en schakel één member uit; bewijs dat Po1 operationeel blijft.",
-    "show etherchannel summary;show lacp neighbor;show interfaces trunk",
-    "Po1 is Layer 2 in use, beide members gebundeld, VLAN 10/20/30 toegestaan; één member mag uitvallen."
-  ],
-  [
-    "Static routing",
-    "Configureer op R1 een statische /32 naar R5 Loopback0 via R2 (10.6.1.2) en floating static via R4 (10.6.2.2) met AD 200. Configureer R2/R3 en R4/R5 met de benodigde heen- en retourroutes voor R1 Loopback0 en PC1-netwerk; test met source loopback.",
-    "Begin met werkende configuratie; laat een medestudent een next hop wijzigen. Vind met route lookup en traceroute waar forwarding stopt; herstel primaire en backuproute.",
-    "Voeg een default route en een specifiekere /32 toe; bewijs longest prefix match. Schakel R1 Gi0/0 uit en test floating static; herstel en herhaal.",
-    "show ip route;show ip route 172.16.6.5;show ip cef 172.16.6.5;traceroute 172.16.6.5",
-    "R1 bereikt R5 Loopback0 via R2; na shutdown via R4, met werkende retourroute."
-  ],
-  [
-    "EIGRP 100",
-    "Activeer EIGRP AS 100 op R1–R5, adverteer alle 10.7.x.x links en 172.16.7.x loopbacks. Maak host- en loopbackinterfaces passive. Vergelijk successor en feasible successor.",
-    "Een EIGRP-neighbor tussen R1 en R2 ontbreekt. Controleer interfaces, AS, passive-interface en K-values; herstel de adjacency.",
-    "Verhoog delay op R1 Gi0/0, vergelijk reported/feasible distance en meet reconvergentie bij linkuitval. Verklaar wanneer er geen feasible successor is.",
-    "show ip eigrp neighbors;show ip eigrp topology;show ip route eigrp",
-    "Alle routerlinks hebben adjacency; alle loopbacks bereikbaar; gekozen pad verklaard."
-  ],
-  [
-    "OSPF area 0",
-    "Configureer OSPF process 1 met router IDs 1.1.1.1 t/m 5.5.5.5, alle routerlinks in area 0. Adverteer loopbacks en hostnetwerk; maak host- en loopbackinterfaces passive. Geef R1 voorkeur via R2 door interfacecost.",
-    "R1 en R2 worden niet FULL terwijl hun link up/up is. Vergelijk area, network type, MTU en timers; herstel adjacency.",
-    "Configureer R1–R2 als point-to-point aan beide zijden, vergelijk LSDB met broadcast. Verhoog cost op R1 Gi0/0 en toets alternatief via R4.",
-    "show ip ospf neighbor;show ip ospf interface;show ip ospf database;show ip route ospf",
-    "Alle benodigde neighbors FULL; alle loopbacks bereikbaar; pad wijzigt bij costwijziging."
-  ],
-  [
-    "Multi-area OSPF",
-    "Gebruik area 0 op R1–R2, R1–R4, R2–R4 en R4–R5; area 10 op R2–R3 en R3–R5. Adverteer R3 Loopback0 in area 10 en overige loopbacks in area 0. Identificeer R2 en R5 als ABR. Voeg op R3 Loopback10 172.20.10.1/24 en Loopback11 172.20.11.1/24 toe in area 10 en vat op beide ABRs samen tot 172.20.10.0/23.",
-    "De backbone-adjacency R1–R2 ontbreekt. Herstel die en controleer daarna of inter-area routes behouden blijven.",
-    "Configureer area 10 als stub op alle betrokken routers; vergelijk LSA-types en default-routegedrag. Verwijder de stubconfig om terug te keren.",
-    "show ip ospf neighbor;show ip ospf database summary;show ip route ospf",
-    "R2 en R5 ABR; area 0 aaneengesloten; summary zichtbaar in area 0 na aanvullende loopbacks."
-  ],
-  [
-    "OSPFv3",
-    "Gebruik per routerlink nummer L IPv6-prefix 2001:db8:10:L::/64, ::1 aan A en ::2 aan B (L in decimaal geschreven als hextekst). Gebruik Loopback0 2001:db8:10:100::N/128, N is router-ID nummer. Activeer ipv6 unicast-routing en OSPFv3 process 10, area 0, op routerlinks en loopbacks. Laat PC1 IPv4 voor deze oefening.",
-    "Bouw eerst Configuration; schakel OSPFv3 op R2 Gi0/0 uit. Onderzoek link-local adressen, router IDs en interfaceactivatie; herstel.",
-    "Configureer R1–R2 en R1–R4 als point-to-point voor OSPFv3; bewijs IPv6 end-to-end met een source loopback en vergelijk LSDB.",
-    "show ipv6 ospf neighbor;show ipv6 route ospf;show ipv6 interface brief",
-    "IPv6 loopbacks zijn wederzijds bereikbaar; OSPFv3 adjacencies FULL."
-  ],
-  [
-    "eBGP",
-    "Gebruik R1–R5 elk in AS 65001–65005. Maak eBGP-neighbors over iedere directe routerlink; adverteer alleen eigen Loopback0 /32. Controleer AS_PATH en next hop.",
-    "De eBGP-sessie R1–R2 is niet Established. Bekijk neighborconfig en remote AS; herstel zonder alle andere sessies te wissen.",
-    "Vergelijk de twee AS-paden R2–R3–R5 en R2–R4–R5; prepend AS 65004 aan de uitgaande advertentie van R5-lus via R4 (op R4 richting R2) en bewijs padkeuze.",
-    "show ip bgp summary;show ip bgp;show ip route bgp",
-    "Alle directe eBGP-sessies Established; alle /32 loopbacks bereikbaar."
-  ],
-  [
-    "BGP policy",
-    "Bouw eerst eBGP zoals hoofdstuk 11, nu met 10.12.x.x en 172.16.12.x. Maak op R2 inbound route-maps naar R3 en R4; local preference 200 via R3, 100 via R4 voor R5 Loopback0. Filter alleen een extra R5 Loopback10 198.51.100.5/32 inbound.",
-    "De meegeleverde fout is een basis-BGP remote-AS-probleem. Herstel adjacency; implementeer daarna het policy-doel en test een omgekeerde route-maprichting op een kopie.",
-    "Laat R5 het alternatieve pad prepend-en via R4; vergelijk invloed van LOCAL_PREF versus AS_PATH. Verwijder de voorkeur en leg uit wat verandert.",
-    "show ip bgp summary;show ip bgp 172.16.12.5;show route-map;show ip prefix-list",
-    "R2 kiest R3 als next hop naar R5 /32; R5 testprefix is gefilterd; overige routes blijven."
-  ],
-  [
-    "Multicast",
-    "Bouw eerst OSPF area 0 over alle routerlinks. Configureer ip multicast-routing, PIM sparse-mode op routerlinks, R3 Loopback0 (172.16.13.3) als statische RP, en een IGMP join-group 239.1.1.1 op R5 Loopback0 indien ondersteund.",
-    "Maak eerst het protocol werkend; verwijder PIM op R2 Gi0/1. Controleer RPF, PIM-neighbors en RP-reachability; herstel de ontbrekende PIM-link.",
-    "Gebruik een router als bron voor ping 239.1.1.1 indien ondersteund. Vergelijk (*,G) en (S,G) en leg uit waarom VPCS geen echte multicastbron is.",
-    "show ip pim neighbor;show ip pim rp mapping;show ip mroute;show ip rpf 172.16.13.1",
-    "PIM-neighbors en RP bereikbaar; multicaststatus aantoonbaar voor ondersteunde image."
-  ],
-  [
-    "QoS",
-    "Bouw eerst OSPF area 0. Maak class-map match-any LAB-EF met match dscp ef. Maak policy-map WAN-OUT met class LAB-EF (priority percent 20 indien ondersteund) en class-default. Pas outbound toe op R1 Gi0/0; controleer counters.",
-    "Bouw eerst werkende policy; bevestig op verkeerde richting of interface. Identificeer de fout via show policy-map interface en herstel outbound R1 Gi0/0.",
-    "Voeg class LAB-AF met AF31 en passende bandwidth toe; markeer testverkeer waar mogelijk. Bereken het verschil tussen shaping en policing bij 10 Mbit/s.",
-    "show class-map;show policy-map;show policy-map interface Gi0/0",
-    "Policy is op juiste interface/richting actief; CLI laat classificatie zien. Emulatie is geen betrouwbare throughputbenchmark."
-  ],
-  [
-    "IP services",
-    "HSRP vereist twee routers: voeg R2 (IOSv) op SW1 Gi0/3 toe; trunk beide kanten. R1 VLAN10/20 .2, R2 .3, virtuele gateway .1 per VLAN. HSRP group 10/20, R1 priority 110 preempt, R2 100. PC-gateways blijven .1. Configureer op R1 lab-NTP master 3 en R2 als client.",
-    "Bouw eerst de extra R2 en HSRP. Wijzig in een kopie de HSRP-group van R2 voor VLAN10 naar 11 en diagnoseer dual-active/no backup; herstel group 10.",
-    "Configureer R1 DHCP-pool voor VLAN20 met excluded .1–.20; test via een extra VPCS met DHCP. Simuleer R1-failure en meet gateway failover; bespreek DHCP-availability afzonderlijk.",
-    "show standby brief;show ntp associations;show ip dhcp binding",
-    "Eén Active en één Standby per VLAN; na R1 uitval neemt R2 gateway over. Vereist extra node, totaal zes netwerkapparaten."
-  ],
-  [
-    "GRE",
-    "Op ISP: statische route naar EDGE1 Loopback0 172.16.16.1/32 via 10.16.1.1 en EDGE2 Loopback0 172.16.16.3/32 via 10.16.2.2. EDGE1/2 gebruiken default naar ISP. Maak Tunnel0 192.0.2.1/30 en .2/30 met bron Loopback0 en destination remote loopback. Routeer remote PC /30 via tunnel.",
-    "Bouw eerst GRE; verander de destination op EDGE1 naar 192.0.2.99. Controleer underlay, recursive lookup en tunnelstatus; herstel.",
-    "Run OSPF area 0 alleen op tunnel en PC-LAN (passive op LAN); verwijder statische remote LAN routes. Bewijs dat routing over tunnel werkt en underlay gescheiden blijft.",
-    "show interface Tunnel0;show ip route;show ip ospf neighbor;traceroute",
-    "Tunnel up/up en beide PC's bereikbaar via tunnel; verkeer naar tunnel destination gebruikt ISP."
-  ],
-  [
-    "RF survey (theorie)",
-    "Gebruik fictieve metingen: AP1 -55 dBm, noise -92 dBm kanaal 1; AP2 -67/-80 kanaal 6; AP3 -72/-92 kanaal 11. Bereken SNR en beoordeel dekking. Teken 2,4 GHz kanaalplan 1/6/11. EVE kan bekabelde onderlaag tonen, geen RF.",
-    "Nieuwe meting: -62 dBm en noise -65 dBm op kanaal 6. Verklaar waarom RSSI alleen onvoldoende is en welke meting je eerst herhaalt.",
-    "Vergelijk 20 MHz versus 40 MHz in 2,4 GHz; ontwerp drie AP's voor drie ruimtes en beschrijf hoe je overlap en roaming met echte apparatuur meet.",
-    "show interfaces status",
-    "Correcte SNR's 37,13,20 dB en incident 3 dB; plan onderbouwd. Geen RF-emulatie."
-  ],
-  [
-    "WLC/AP-architectuur (begeleid)",
-    "Gebruik SW1 als accesslaag, R1 als gateway, PC1 als AP-management surrogate en PC2 als client. Maak VLAN 10 management en VLAN20 client; trunk R1–SW1. Gebruik de adresplanning. Teken CAPWAP control/data naar fictieve WLC 192.168.10.50. Beschrijf DHCP/DNS discovery.",
-    "Verwijder VLAN10 uit trunk SW1 Gi0/0 na baseline; AP-management surrogate verliest gateway. Diagnoseer VLAN en IP-connectiviteit, herstel trunk.",
-    "Ontwerp centrally switched tegenover locally switched WLAN; geef aan waar VLAN20 en DHCP moeten staan. Beschrijf UDP 5246/5247 en welke tests echte WLC/AP vereisen.",
-    "show interfaces trunk;show vlan brief;show ip interface brief",
-    "Management- en client-VLAN werken bekabeld; WLC/CAPWAP alleen ontwerp zonder extra appliance."
-  ],
-  [
-    "Roaming (begeleid)",
-    "Teken twee AP's met zelfde SSID en VLAN20, één WLC of gedeelde mobility domain. PC2 representeert client 192.168.20.10. Beschrijf L2-roaming waarbij IP blijft en L3-roaming waarbij anchor/foreign context nodig is.",
-    "Scenario: client verliest IP-connectiviteit bij overschakeling naar AP2 met andere VLAN-mapping. Controleer station VLAN, DHCP en mobility state als conceptuele diagnose.",
-    "Maak testplan voor 802.11r/k/v met vijf meetpunten (reassociate, auth, packet loss, latency, IP-continuïteit); geen claims van RF-test in EVE.",
-    "show vlan brief;show interfaces trunk",
-    "Correcte scheiding L2/L3 roam en reproduceerbaar testplan voor fysieke AP's."
-  ],
-  [
-    "WLAN-authenticatie (begeleid)",
-    "Ontwerp WPA2/WPA3 Enterprise met supplicant, authenticator en RADIUS 192.168.10.60. Teken EAPOL versus RADIUS en beleidsresultaat VLAN20. Bouw VLAN-underlay met IP-plan. Gebruik geen echte credentials.",
-    "Scenario: RADIUS rejects na shared-secret wijziging; onderscheid timeout, reject en certificaatvalidatie. Stel een testvolgorde op met logs.",
-    "Vergelijk EAP-TLS en PEAP, certificaatketen, revocation en fallback. Ontwerp testcases accept/reject/timeout voor een echte RADIUS-server.",
-    "show vlan brief;show ip interface brief",
-    "Bekabelde onderlaag bereikbaar; authenticatieflow en foutanalyse gedocumenteerd. Zonder RADIUS/AP geen live EAP."
-  ],
-  [
-    "WLAN-troubleshooting (begeleid)",
-    "Bouw management/client-VLAN's. Maak diagnosevolgorde associatie → authenticatie → DHCP → gateway → DNS → applicatie. Gebruik PC2 als bekabelde clientproxy.",
-    "Na baseline: configureer PC2 foutief met gateway 192.168.20.254. Diagnoseer met gatewayping en IP-config; herstel .1. Beschrijf welk WLAN-bewijs in echt netwerk nodig is.",
-    "Gegeven: associatie en auth slagen, IP 169.254.x.x; ontwerp DHCP relay/VLAN capture plan en onderscheid DHCP-failure van DNS-failure.",
-    "show vlan brief;show interfaces trunk;show ip interface brief",
-    "PC2 kan gateway bereiken; incidentrapport onderscheidt bekabelde tests van RF/WLC-data."
-  ],
-  [
-    "Campus architecture",
-    "Bouw two-tier campus met SW1/SW2 distributie, SW3/SW4 access, R1 upstream. Maak rootkeuze en LACP-bundel. Teken failure domains en management-/data-plane onderscheid.",
-    "Schakel na baseline SW1–SW3 uit. Identificeer alternatief datapad, controleer STP en verklaar welke single points of failure overblijven.",
-    "Teken routed access alternatief met point-to-point /30 links en OSPF; vergelijk STP versus ECMP, zonder de huidige L2-topologie als echte routed fabric te claimen.",
-    "show spanning-tree;show etherchannel summary;show interfaces trunk",
-    "Beide PCs bereikbaar bij één redundante linkuitval; ontwerpafweging onderbouwd."
-  ],
-  [
-    "Fabric underlay (begeleid)",
-    "Configureer OSPF area 0 op UNDERLAY1–3 en adverteer loopbacks en clientnetwerken. Ping CLIENT1 naar CLIENT2; teken SD-Access control plane (LISP), data plane (VXLAN), policy (TrustSec) en SD-WAN-controllerrollen apart.",
-    "Na baseline: shutdown UNDERLAY2 Gi0/1. Lokaliseer de onderlaybreuk met neighbors en route lookup, herstel; verklaar impact op overlay.",
-    "Ontwerp redundant underlay en fabric roles, maak onderscheid tussen transport reachability, overlay reachability en policy; noem benodigde controllers/appliances.",
-    "show ip ospf neighbor;show ip route;traceroute",
-    "Client reachability in gewone IP-underlay; geen echte SD-Access/SD-WAN emulatie."
-  ],
-  [
-    "Network assurance",
-    "Bouw OSPF area 0. Configureer op R1 logging buffered 16384 informational en timestamps. Configureer IP SLA 1 ICMP naar R5 Loopback0, frequency 5, schedule forever en track 1. Test een linkevent.",
-    "Bouw eerst werkend; verwijder IP SLA schedule of zet verkeerde destination. Controleer statistieken en logging, herstel zonder routeprotocol te wijzigen.",
-    "Configureer syslog naar een eigen labcollector indien beschikbaar; ontwerp SPAN/NetFlow/SNMPv3 verificatie. Vergelijk polling versus streaming en beschrijf timestampcorrelatie.",
-    "show logging;show ip sla statistics;show track",
-    "SLA succesvol met track up; linkevent verschijnt in buffered logs."
-  ],
-  [
-    "AAA en access control",
-    "Gebruik console om lockout te vermijden. Maak tijdelijke lab-local user met zelfgekozen wachtwoord. Configureer aaa new-model en named method list LOCAL-LAB met local fallback; test console eerst, pas daarna VTY toe. Ontwerp RADIUS 192.168.10.60 en 802.1X flow.",
-    "Bouw baseline; test op een kopie een onbereikbare fictieve RADIUS-server met lokale fallback. Herstel via console; verwijder geen consoletoegang.",
-    "Ontwerp 802.1X/MAB voor printers en laptops met fail-closed/critical VLAN; beschrijf testcases accept/reject/timeout. Geen echte supplicant op VPCS.",
-    "show aaa method-lists;show running-config;show users",
-    "Lokale login werkt en console recovery blijft mogelijk; RADIUS/802.1X alleen live met extra apparatuur."
-  ],
-  [
-    "ACL en SSH",
-    "Bouw OSPF. Configureer op R1 inbound ACL op PC-link Gi0/2: permit ICMP naar R5 Loopback0, deny ICMP naar R4 Loopback0, permit ip any any. Maak SSHv2 met lokale labuser en RSA-sleutel; behoud console.",
-    "Na werkende baseline: verwissel deny/permit voor testprefix op kopie. Gebruik ACL counters en ping om oorzaak te vinden; herstel volgorde.",
-    "Ontwerp CoPP voor control-plane verkeer en ZBF zones; indien ondersteund op IOS-XE test aparte appliance, niet op productienetwerk. Documenteer management-toegang en rollback.",
-    "show access-lists;show ip ssh;show ip interface Gi0/2",
-    "PC1 kan R5-lus pingen, niet R4-lus; andere toegestane traffic blijft; console beschikbaar."
-  ],
-  [
-    "VRF-lite",
-    "Op R1 maak VRF BLUE en RED met unieke RD 65000:10/20. Maak Loopback10 in BLUE en Loopback20 in RED, beide 192.0.2.1/32; controleer afzonderlijke route tables. Laat bestaande globale interfaces ongewijzigd.",
-    "Bouw baseline; voeg Loopback30 zonder VRF toe en toon waarom de route niet in BLUE staat. Verplaats naar BLUE en herconfigureer IP 192.0.2.30/32.",
-    "Gebruik R1–R2 link in BLUE aan beide zijden (na opslaan baseline); herconfigureer IP na ip vrf forwarding en bewijs geïsoleerde ping vrf BLUE. Vergelijk global routing.",
-    "show ip vrf;show ip route vrf BLUE;show ip route vrf RED;show ip route",
-    "Overlappende loopbackprefixen bestaan onafhankelijk; VRF-ping bewezen indien link geconfigureerd."
-  ],
-  [
-    "REST en JSON",
-    "Start lokaal op laptop de mock API in automation/ via de bijbehorende README; voer api_client.py uit. Inspecteer JSON-response, statuscode, HTTP method en velden. In EVE: configureer R1–R2 statische reachability; verzamel show ip interface brief als vergelijking.",
-    "Test een ongeldige endpoint en malformed JSON in een eigen kopie van client/fixtures. Vang fout af en log HTTP status zonder secrets.",
-    "Schrijf Python-functie die interfacevelden valideert en tel interfaces per status. Vergelijk RESTCONF, NETCONF en REST; echte IOS-XE API vereist aparte managementconfig.",
-    "show ip interface brief",
-    "Mock-API response gevalideerd en fout netjes afgehandeld; geen echte IOS API geclaimd."
-  ],
-  [
-    "Automation tools",
-    "Open automation/README.md. Inspecteer inventory.ini, backup.yml en ansible.cfg; gebruik eigen lab-SSH-adressen en secrets via veilige invoer. Test eerst syntax/check waar ondersteund; oefen EEM op R1 met een applet die een syslogbericht genereert op een handmatige event none.",
-    "Maak een kopie van inventory met een ongeldig hostadres; analyseer connection failure en herstel. Test EEM appletnaam/trigger afzonderlijk.",
-    "Maak een idempotente workflow voor hostname of interface-description, voer tweemaal uit en vergelijk diff. Voeg precheck en rollback toe; sla geen credentials op.",
-    "show event manager policy registered;show logging;show running-config",
-    "Mock/automation tests herhaalbaar; alleen live Ansible na eigen SSH-managementconfig."
-  ],
-  [
-    "OSPF cost en timers",
-    "Configureer OSPF 1 area 0 op R1–R5; zet R1 Gi0/0 cost 200, laat Gi0/1 default. Adverteer 10.30.x.x en loopbacks; maak hostinterface passive.",
-    "R1–R2 adjacency faalt na timerwijziging. Vind mismatch en herstel terwijl R1–R4 via alternate pad werkt.",
-    "Meet failover door R1 Gi0/1 te shutdownen; vergelijk route en SPF vóór, tijdens en na herstel.",
-    "show ip ospf neighbor;show ip ospf interface;show ip route ospf",
-    "Alle adjacencies FULL; route naar R5 via laagste totale cost."
-  ],
-  [
-    "Redistribution",
-    "Maak R1 OSPF+EIGRP border. Voor basis: OSPF over alle routers en EIGRP AS100 op dezelfde links. Voeg op R2 Loopback10 198.51.100.2/32 uitsluitend toe aan OSPF met ip ospf 1 area 0 onder Loopback10 (geen EIGRP network statement). Redistribute OSPF naar EIGRP op R1 met seed metric 10000 100 255 1 1500. Bekijk EIGRP topology voor testprefix.",
-    "In foutvariant ontbreekt redistribution op R1. Voeg eerst de OSPF-only testloopback toe en controleer EIGRP topology; herstel redistribution en metric. Activeer ip ospf 1 area 0 op de testloopback.",
-    "Ontwerp gescheiden routingdomeinen door EIGRP alleen op R1–R2 en OSPF op overige transit te beperken; laat R1 border zijn, voeg route tags toe bij wederzijdse redistribution en voorkom feedback.",
-    "show ip protocols;show ip eigrp topology;show ip route",
-    "Testprefix zichtbaar in EIGRP topology na herstel; RIB kan OSPF prefereren."
-  ],
-  [
-    "iBGP loopback peering",
-    "Bouw OSPF area 0 voor alle loopbacks. Gebruik AS65000 op R1–R5, full mesh over Loopback0, update-source Loopback0. Voeg op R5 Loopback10 198.51.100.5/32 toe en adverteer via BGP.",
-    "R1–R2 loopbacksession faalt; controleer IGP reachability en source-address van TCP/179. Herstel peerconfig.",
-    "Vervang full mesh door R1 als route reflector; clients R2–R5, configureer route-reflector-client op R1 per peer. Vergelijk aantal sessies en ontvangen prefix.",
-    "show ip bgp summary;show ip bgp;show ip route 198.51.100.5",
-    "Tien unieke full-mesh sessies (vier per router) Established; testprefix op alle routers."
-  ],
-  [
-    "GRE troubleshooting",
-    "Bouw OSPF underlay en GRE tussen R1 Loopback0 en R5 Loopback0. Tunnel0 R1 192.0.2.1/30, R5 192.0.2.2/30; ping remote tunnel.",
-    "Tunnel werkt niet ondanks werkende onderlay. Controleer tunnel source/destination en routing naar destination; herstel.",
-    "Maak extra loopbacks 198.51.100.1/32 en .5/32 buiten OSPF; routeer die via tunnel en test source ping. Verklaar waarom underlayroute nooit via tunnel mag wijzen.",
-    "show interface Tunnel0;show ip route;show ip ospf neighbor",
-    "Tunnel up/up en remote tunnel-IP pingbaar; underlay blijft gescheiden."
-  ],
-  [
-    "ACL troubleshooting",
-    "Bouw OSPF area 0. Maak LAB-FILTER inbound op R1 Gi0/0 met permit ip any any. Test ping vanaf R2 naar R1 Loopback0; noteer counters.",
-    "Verkeer via R1 Gi0/0 wordt geblokkeerd. Inspecteer ACL-sequences en counters, herstel toegestane traffic zonder de hele ACL te verwijderen.",
-    "Maak specifieke deny ICMP van R2 naar R1 Loopback0 vóór permit ip any any; bewijs geblokkeerde echo en toegestane OSPF neighbor.",
-    "show access-lists;show ip interface Gi0/0;show ip ospf neighbor",
-    "ACL permit werkt; OSPF en toegestane pings hersteld."
-  ],
-  [
-    "IP SLA tracking",
-    "Bouw OSPF area 0. Maak R1 IP SLA 1 ICMP-echo 10.35.1.2, frequency 5, schedule forever, track 1. Controleer state.",
-    "Track is down of SLA draait niet. Bekijk schedule, statistics, reachability en herstel.",
-    "Maak tracked static /32 naar 198.51.100.5 via R2 en backup via R4 AD200; configureer retour en bestemming op R5. Test shutdown van primary link.",
-    "show ip sla statistics;show track;show ip route",
-    "SLA succesvol en track up; na uitval tracked route verdwijnt en backup wordt gekozen."
-  ],
-  [
-    "Assurance logging",
-    "Bouw OSPF area 0. Activeer logging buffered 16384 informational en timestamps op R1. Genereer gecontroleerd link down/up op Gi0/0.",
-    "Logbuffer ontbreekt. Controleer show logging en config; herstel buffered logging en bewijs nieuw event.",
-    "Maak chronologisch incidentrapport vanuit logtimestamps, neighborstatus en pingverlies; ontwerp remote syslog zonder echte collector te claimen.",
-    "show logging;show ip ospf neighbor;show clock",
-    "Linkevent met timestamp aanwezig; chronologie verklaard."
-  ],
-  [
-    "Prefix-list en route-map",
-    "Bouw OSPF area 0. Maak LAB prefix-list seq10 permit 172.16.0.0/16 le32 en route-map LAB permit10 match ip address prefix-list LAB. Controleer welke prefixes matchen.",
-    "Een testprefix 172.16.37.2/32 wordt niet meer toegestaan. Inspecteer prefix-list en route-map; corrigeer sequence.",
-    "Voeg seq5 deny 172.16.37.2/32 toe en bewijs ordening. Pas policy toe op een gecontroleerde BGP import (bouw eerst eBGP op R1–R2) en vergelijk RIB.",
-    "show ip prefix-list;show route-map;show ip bgp",
-    "Policy-object laat juiste match/deny zien; BGP-effect pas in challenge na peering."
-  ]
+["ARP, MAC and CEF","Verify PC1 is in VLAN 10 and PC2 is in VLAN 20. Ping both gateways, then ping PC2 from PC1. Clear the ARP cache on R1 and compare the first and second pings. Explain the Layer 2 and Layer 3 header rewrite at every hop.","PC2 cannot reach its gateway, but PC1 still works. Locate the first point where VLAN 20 is missing and restore only the affected forwarding path.","Add VLAN 30 on SW4 Gi0/3 (add an optional VPCS host), configure gateway 192.168.30.1/24 on R1, and demonstrate that the CEF adjacency is populated after traffic is sent.","show mac address-table;show ip arp;show ip cef;show interfaces trunk","PC1 and PC2 can reach each other; ARP and MAC tables contain the expected addresses."],
+["Rapid PVST+","Enable rapid-pvst on all switches. Configure SW1 as root for VLAN 10 with priority 4096 and SW2 as root for VLAN 20 with priority 4096. Record root, designated and alternate ports on all switches.","Traffic works, but VLAN 10 selects a root other than the required SW1. Identify the cause without removing redundant links; restore SW1 as root.","Increase the STP cost of SW3 Gi0/0 for VLAN 10 to prefer the alternate path through SW4. Measure the effect of a failure and recovery for VLANs 10 and 20.","show spanning-tree vlan 10;show spanning-tree vlan 20;show spanning-tree root","SW1 is root for VLAN 10 and SW2 for VLAN 20; no Layer 2 loop exists and PC pings succeed after convergence."],
+["STP Protection","Enable rapid-pvst. Make SW1 root for VLAN 10. Configure root guard on SW1 Gi0/2; enable PortFast and BPDU Guard on access ports SW3 Gi0/2 and SW4 Gi0/2. Explain where loop guard is appropriate and where it is not.","A redundant connection between SW1 and SW3 is unavailable. Check administrative and STP status before making changes. Restore redundancy without removing protection.","Make SW1 root for VLAN 10. Temporarily give SW3 a lower priority (0) than SW1 while SW1 Gi0/2 has root guard; verify root-inconsistent on SW1 Gi0/2. Restore SW3 priority. Explain the difference between root guard, BPDU Guard err-disabled and loop guard.","show spanning-tree inconsistentports;show interfaces status;show spanning-tree interface Gi0/2 detail","SW1 remains the root; access ports are protected and redundant links operate correctly."],
+["MST","Configure region CCNP, revision 1, instance 1 for VLANs 10/20 and instance 2 for VLANs 30/40 on SW1–SW4. Make SW1 the root for MSTI 1 and SW2 the root for MSTI 2. Verify region consistency.","One switch no longer belongs to the same MST region. Compare name, revision and VLAN-to-instance mapping; restore the region without resetting the entire campus.","Add VLAN 50 to MSTI 2 on all four switches, demonstrate identical mappings and test the failure of SW1–SW2 Gi0/0.","show spanning-tree mst configuration;show spanning-tree mst;show spanning-tree mst 1","All switches have identical region parameters and the expected roots per instance."],
+["802.1Q and LACP","Create Port-channel1 on SW1 and SW2 using Gi0/0 and Gi0/1, LACP active on both sides, and a trunk allowing VLANs 10,20,30. Verify both member links and test traffic.","VLAN 20 is not permitted on one side of the bundle. Investigate the trunk and Po1 on both sides and restore the required allowed VLAN list.","Test active/passive, then passive/passive: document why the bundle fails to form. Restore active/passive and shut down one member; verify Po1 remains operational.","show etherchannel summary;show lacp neighbor;show interfaces trunk","Po1 is a Layer 2 port channel in use, both members are bundled, VLANs 10/20/30 are allowed, and one member can fail."],
+["Static Routing","Configure a static /32 route on R1 to R5 Loopback0 via R2 (10.6.1.2) and a floating static route via R4 (10.6.2.2) with AD 200. On R2/R3 and R4/R5 configure the required forward and return routes for R1 Loopback0 and the PC1 network; test with a sourced ping.","Start with a working configuration; have a study partner change a next hop. Use route lookup and traceroute to find where forwarding stops; restore primary and backup routes.","Add a default route and a more specific /32; demonstrate longest prefix match. Shut down R1 Gi0/0 and test the floating static route; restore the link and repeat.","show ip route;show ip route 172.16.6.5;show ip cef 172.16.6.5;traceroute 172.16.6.5","R1 reaches R5 Loopback0 via R2; after shutdown, via R4, with a working return route."],
+["EIGRP 100","Enable EIGRP AS 100 on R1–R5, advertise all 10.7.x.x links and 172.16.7.x loopbacks. Make host-facing and loopback interfaces passive. Compare successor and feasible successor.","An EIGRP neighbor between R1 and R2 is missing. Check interfaces, AS, passive-interface and K-values; restore the adjacency.","Increase delay on R1 Gi0/0, compare reported and feasible distance, and measure reconvergence on link failure. Explain when no feasible successor exists.","show ip eigrp neighbors;show ip eigrp topology;show ip route eigrp","All router links have adjacencies; all loopbacks are reachable and the selected path is explained."],
+["OSPF Area 0","Configure OSPF process 1 with router IDs 1.1.1.1 through 5.5.5.5, all router links in area 0. Advertise loopbacks and the host network; make host-facing and loopback interfaces passive. Prefer the path via R2 on R1 by adjusting interface cost.","R1 and R2 do not reach FULL state even though their link is up/up. Compare area, network type, MTU and timers; restore the adjacency.","Configure R1–R2 as point-to-point on both sides and compare the LSDB with broadcast. Increase cost on R1 Gi0/0 and verify the alternate path via R4.","show ip ospf neighbor;show ip ospf interface;show ip ospf database;show ip route ospf","All required neighbors are FULL; all loopbacks are reachable and the path changes when cost changes."],
+["Multi-Area OSPF","Use area 0 on R1–R2, R1–R4, R2–R4 and R4–R5; use area 10 on R2–R3 and R3–R5. Advertise R3 Loopback0 in area 10 and other loopbacks in area 0. Identify R2 and R5 as ABRs. Add Loopback10 172.20.10.1/24 and Loopback11 172.20.11.1/24 on R3 in area 10 and summarize to 172.20.10.0/23 on both ABRs.","The R1–R2 backbone adjacency is missing. Restore it and verify that inter-area routes remain available.","Configure area 10 as a stub area on all participating routers; compare LSA types and default-route behavior. Remove the stub configuration to return to the initial state.","show ip ospf neighbor;show ip ospf database summary;show ip route ospf","R2 and R5 are ABRs; area 0 is contiguous; the summary is visible in area 0 after adding the loopbacks."],
+["OSPFv3","For each router link numbered L, use IPv6 prefix 2001:db8:10:L::/64, ::1 on A and ::2 on B (write L as a decimal-looking hexadecimal label). Use Loopback0 2001:db8:10:100::N/128, where N is the router number. Enable ipv6 unicast-routing and OSPFv3 process 10, area 0, on router links and loopbacks. Leave PC1 on IPv4 for this exercise.","Complete the Configuration lab first; disable OSPFv3 on R2 Gi0/0. Investigate link-local addresses, router IDs and interface activation; restore connectivity.","Configure R1–R2 and R1–R4 as point-to-point for OSPFv3; prove end-to-end IPv6 reachability with a sourced loopback ping and compare LSDBs.","show ipv6 ospf neighbor;show ipv6 route ospf;show ipv6 interface brief","IPv6 loopbacks are mutually reachable; OSPFv3 adjacencies reach FULL."],
+["eBGP","Use R1–R5 in AS 65001–65005 respectively. Establish eBGP neighbors over every direct router link and advertise only each router's own Loopback0 /32. Verify AS_PATH and next hop.","The R1–R2 eBGP session is not Established. Inspect neighbor configuration and remote AS; restore the session without clearing all other sessions.","Compare AS paths R2–R3–R5 and R2–R4–R5; prepend AS 65004 to the outbound advertisement of R5's loopback through R4 (on R4 toward R2) and prove path selection.","show ip bgp summary;show ip bgp;show ip route bgp","All directly connected eBGP sessions are Established; all /32 loopbacks are reachable."],
+["BGP Policy","Build eBGP as in Chapter 11, now using 10.12.x.x and 172.16.12.x. On R2, create inbound route maps for R3 and R4: local preference 200 via R3 and 100 via R4 for R5 Loopback0. Filter only an additional R5 Loopback10 198.51.100.5/32 inbound.","The supplied fault is a basic BGP remote-AS issue. Restore adjacency, then implement the policy objective and test an incorrect route-map direction on a copy.","Have R5 prepend the alternate path via R4; compare the influence of LOCAL_PREF and AS_PATH. Remove the preference and explain what changes.","show ip bgp summary;show ip bgp 172.16.12.5;show route-map;show ip prefix-list","R2 selects R3 as next hop toward R5 /32; the R5 test prefix is filtered; other routes remain available."],
+["Multicast","First build OSPF area 0 over all router links. Configure ip multicast-routing, PIM sparse-mode on router links, R3 Loopback0 (172.16.13.3) as a static RP, and an IGMP join-group 239.1.1.1 on R5 Loopback0 if supported.","First make the protocol work; remove PIM from R2 Gi0/1. Check RPF, PIM neighbors and RP reachability; restore the missing PIM link.","Use a router as a source for ping 239.1.1.1 if supported. Compare (*,G) and (S,G) and explain why VPCS is not a real multicast source.","show ip pim neighbor;show ip pim rp mapping;show ip mroute;show ip rpf 172.16.13.1","PIM neighbors and RP are reachable; multicast state is demonstrated where supported by the image."],
+["QoS","First build OSPF area 0. Create class-map match-any LAB-EF with match dscp ef. Create policy-map WAN-OUT containing class LAB-EF (priority percent 20 if supported) and class-default. Apply outbound on R1 Gi0/0; inspect counters.","Build a working policy first; attach it to the wrong direction or interface. Identify the fault with show policy-map interface and restore outbound R1 Gi0/0.","Add class LAB-AF with AF31 and appropriate bandwidth; mark test traffic where possible. Calculate the difference between shaping and policing at 10 Mbit/s.","show class-map;show policy-map;show policy-map interface Gi0/0","The policy is active on the correct interface and direction; CLI shows classification. Emulation is not a reliable throughput benchmark."],
+["IP Services","HSRP requires two routers: add R2 (IOSv) on SW1 Gi0/3 and configure a trunk on both sides. R1 VLAN10/20 .2, R2 .3, virtual gateway .1 per VLAN. HSRP groups 10/20, R1 priority 110 with preempt, R2 100. PC gateways remain .1. Configure R1 as lab NTP master 3 and R2 as a client.","First add R2 and configure HSRP. On a copy, change the HSRP group on R2 for VLAN10 to 11 and diagnose dual-active/no backup; restore group 10.","Configure an R1 DHCP pool for VLAN20 excluding .1–.20; test with an additional VPCS using DHCP. Simulate R1 failure and measure gateway failover; discuss DHCP availability separately.","show standby brief;show ntp associations;show ip dhcp binding","One Active and one Standby per VLAN; after R1 fails, R2 takes over the gateway. Requires an extra node, six network devices total."],
+["GRE","On ISP, configure static routes to EDGE1 Loopback0 172.16.16.1/32 via 10.16.1.1 and EDGE2 Loopback0 172.16.16.3/32 via 10.16.2.2. EDGE1/2 use a default route toward ISP. Create Tunnel0 192.0.2.1/30 and .2/30 with source Loopback0 and remote loopback destination. Route the remote PC /30 via the tunnel.","Build GRE first; change the destination on EDGE1 to 192.0.2.99. Check underlay, recursive lookup and tunnel state; restore the correct destination.","Run OSPF area 0 only over the tunnel and PC LAN (passive on LAN); remove static remote LAN routes. Prove routing over the tunnel works and the underlay remains separate.","show interface Tunnel0;show ip route;show ip ospf neighbor;traceroute","Tunnel is up/up and both PCs are reachable through it; traffic to the tunnel destination uses ISP."],
+["RF Survey (Theory)","Use simulated readings: AP1 -55 dBm, noise -92 dBm, channel 1; AP2 -67/-80, channel 6; AP3 -72/-92, channel 11. Calculate SNR and assess coverage. Draw a 2.4 GHz channel plan using 1/6/11. EVE-NG can represent wired infrastructure, not RF.","New measurement: -62 dBm with -65 dBm noise on channel 6. Explain why RSSI alone is insufficient and which measurement you would repeat first.","Compare 20 MHz and 40 MHz in 2.4 GHz; design three APs for three rooms and describe how to measure overlap and roaming on real equipment.","show interfaces status","Correct SNR values of 37, 13 and 20 dB, and 3 dB for the incident; justified channel plan. No RF emulation."],
+["WLC/AP Architecture (Guided)","Use SW1 as the access layer, R1 as gateway, PC1 as an AP-management surrogate and PC2 as client. Create VLAN 10 for management and VLAN20 for clients; trunk R1–SW1. Use the addressing plan. Draw CAPWAP control/data toward a hypothetical WLC at 192.168.10.50. Describe DHCP/DNS discovery.","After establishing the baseline, remove VLAN10 from SW1 Gi0/0 trunk; the AP-management surrogate loses gateway access. Diagnose VLAN and IP connectivity, then restore the trunk.","Design centrally switched versus locally switched WLANs; identify where VLAN20 and DHCP need to reside. Explain UDP 5246/5247 and identify tests requiring a real WLC/AP.","show interfaces trunk;show vlan brief;show ip interface brief","Management and client VLANs work over the wired underlay; WLC/CAPWAP remains a design exercise without additional appliances."],
+["Roaming (Guided)","Draw two APs using the same SSID and VLAN20, with one WLC or shared mobility domain. PC2 represents client 192.168.20.10. Describe Layer 2 roaming while retaining the IP address and Layer 3 roaming requiring anchor/foreign context.","Scenario: a client loses IP connectivity when moving to AP2 with a different VLAN mapping. Check station VLAN, DHCP and mobility state as a conceptual diagnosis.","Create a test plan for 802.11r/k/v with five measurements (reassociation, authentication, packet loss, latency, IP continuity); do not claim RF testing in EVE-NG.","show vlan brief;show interfaces trunk","Correct distinction between Layer 2 and Layer 3 roaming and a reproducible test plan for physical APs."],
+["WLAN Authentication (Guided)","Design WPA2/WPA3 Enterprise with supplicant, authenticator and RADIUS 192.168.10.60. Draw EAPOL versus RADIUS and a policy result of VLAN20. Build the VLAN underlay using the IP plan. Do not use real credentials.","Scenario: RADIUS rejects after a shared-secret change; distinguish timeout, reject and certificate validation. Prepare a test sequence using logs.","Compare EAP-TLS and PEAP, certificate chain, revocation and fallback. Design accept/reject/timeout test cases for a real RADIUS server.","show vlan brief;show ip interface brief","Wired underlay is reachable; authentication flow and fault analysis documented. No live EAP without RADIUS/AP."],
+["WLAN Troubleshooting (Guided)","Build management/client VLANs. Create a diagnostic sequence: association → authentication → DHCP → gateway → DNS → application. Use PC2 as a wired client proxy.","After the baseline, configure PC2 with incorrect gateway 192.168.20.254. Diagnose with gateway ping and IP configuration; restore .1. Describe WLAN-specific evidence needed in a real network.","Given: association and authentication succeed, IP is 169.254.x.x. Design a DHCP relay/VLAN capture plan and distinguish DHCP failure from DNS failure.","show vlan brief;show interfaces trunk;show ip interface brief","PC2 can reach its gateway; the incident report distinguishes wired tests from RF/WLC evidence."],
+["Campus Architecture","Build a two-tier campus with SW1/SW2 distribution, SW3/SW4 access and R1 upstream. Configure root selection and LACP bundling. Draw failure domains and the management/data-plane distinction.","After establishing the baseline, shut down SW1–SW3. Identify the alternative forwarding path, check STP and explain remaining single points of failure.","Draw an alternative routed access design using point-to-point /30 links and OSPF; compare STP versus ECMP, without claiming the existing Layer 2 topology is a routed fabric.","show spanning-tree;show etherchannel summary;show interfaces trunk","Both PCs remain reachable after a redundant link failure; design trade-offs are justified."],
+["Fabric Underlay (Guided)","Configure OSPF area 0 on UNDERLAY1–3 and advertise loopbacks and client networks. Ping CLIENT1 to CLIENT2; draw SD-Access control plane (LISP), data plane (VXLAN), policy (TrustSec) and SD-WAN controller roles separately.","After the baseline, shut down UNDERLAY2 Gi0/1. Locate the underlay break using neighbors and route lookup; restore it and explain the overlay impact.","Design a redundant underlay and fabric roles. Distinguish transport reachability, overlay reachability and policy; identify required controllers/appliances.","show ip ospf neighbor;show ip route;traceroute","Client reachability over conventional IP underlay; no actual SD-Access/SD-WAN emulation."],
+["Network Assurance","Build OSPF area 0. Configure buffered logging 16384 informational and timestamps on R1. Configure IP SLA 1 ICMP toward R5 Loopback0, frequency 5, schedule forever and track 1. Test a link event.","Build the working configuration first; remove the IP SLA schedule or set the wrong destination. Check statistics and logging; restore without altering the routing protocol.","Configure syslog to your own lab collector if available; design SPAN/NetFlow/SNMPv3 verification. Compare polling versus streaming and explain timestamp correlation.","show logging;show ip sla statistics;show track","SLA succeeds with track up; the link event appears in buffered logs."],
+["AAA and Access Control","Use the console to avoid lockout. Create a temporary local lab user with a password you choose. Configure aaa new-model and a named method list LOCAL-LAB with local fallback; test console access before applying to VTY. Design RADIUS 192.168.10.60 and the 802.1X flow.","Build the baseline; on a copy test an unreachable hypothetical RADIUS server with local fallback. Recover via console; do not remove console access.","Design 802.1X/MAB for printers and laptops with fail-closed/critical VLAN behavior; describe accept/reject/timeout test cases. VPCS has no real supplicant.","show aaa method-lists;show running-config;show users","Local login works and console recovery remains possible; live RADIUS/802.1X requires additional equipment."],
+["ACL and SSH","Build OSPF. Configure an inbound ACL on R1 PC link Gi0/2: permit ICMP to R5 Loopback0, deny ICMP to R4 Loopback0, permit ip any any. Configure SSHv2 with a local lab user and RSA key; preserve console access.","After a working baseline, reverse deny/permit for the test prefix on a copy. Use ACL counters and ping to identify the cause; restore the order.","Design CoPP for control-plane traffic and ZBF zones; if supported on IOS-XE, test on a separate appliance, not a production network. Document management access and rollback.","show access-lists;show ip ssh;show ip interface Gi0/2","PC1 can ping R5's loopback but not R4's loopback; other permitted traffic works; console remains available."],
+["VRF-Lite","On R1 create VRFs BLUE and RED with unique RDs 65000:10/20. Create Loopback10 in BLUE and Loopback20 in RED, both 192.0.2.1/32; inspect separate routing tables. Leave existing global interfaces unchanged.","Build the baseline; add Loopback30 without a VRF and show why its route is absent from BLUE. Move it to BLUE and reconfigure IP 192.0.2.30/32.","Use the R1–R2 link in BLUE on both sides after saving the baseline; reconfigure IP after ip vrf forwarding and demonstrate isolated ping vrf BLUE. Compare global routing.","show ip vrf;show ip route vrf BLUE;show ip route vrf RED;show ip route","Overlapping loopback prefixes coexist independently; VRF ping is demonstrated if the link is configured."],
+["REST and JSON","Start the mock API locally on your laptop from automation/ using its README; run api_client.py. Inspect the JSON response, status code, HTTP method and fields. In EVE-NG configure static reachability between R1 and R2; collect show ip interface brief for comparison.","Test an invalid endpoint and malformed JSON in your own copy of the client/fixtures. Handle errors and log HTTP status without secrets.","Write a Python function that validates interface fields and counts interfaces by status. Compare RESTCONF, NETCONF and REST; a real IOS-XE API requires separate management configuration.","show ip interface brief","Mock API response is validated and errors are handled cleanly; no actual IOS API is claimed."],
+["Automation Tools","Open automation/README.md. Inspect inventory.ini, backup.yml and ansible.cfg; use your own lab SSH addresses and securely supplied secrets. Test syntax/check mode where supported. Practice EEM on R1 with an applet generating a syslog message on manual event none.","Copy the inventory and configure an invalid host address; analyze the connection failure and restore it. Test EEM applet name/trigger separately.","Create an idempotent workflow for hostname or interface description; run it twice and compare differences. Add a precheck and rollback; do not store credentials.","show event manager policy registered;show logging;show running-config","Mock/automation tests are reproducible; live Ansible requires your own SSH management configuration."],
+["OSPF Cost and Timers","Configure OSPF 1 area 0 on R1–R5; set R1 Gi0/0 cost 200 and leave Gi0/1 at default. Advertise 10.30.x.x and loopbacks; make the host interface passive.","The R1–R2 adjacency fails following a timer change. Find and correct the mismatch while R1–R4 works through the alternative path.","Measure failover by shutting down R1 Gi0/1; compare route and SPF before, during and after restoration.","show ip ospf neighbor;show ip ospf interface;show ip route ospf","All required adjacencies are FULL; the route to R5 follows the lowest total cost."],
+["Redistribution","Make R1 an OSPF+EIGRP border router. For the baseline, run OSPF on all routers and EIGRP AS100 on the same links. Add R2 Loopback10 198.51.100.2/32 only to OSPF using ip ospf 1 area 0 under Loopback10 (no EIGRP network statement). Redistribute OSPF into EIGRP on R1 with seed metric 10000 100 255 1 1500. Inspect the EIGRP topology for the test prefix.","Redistribution is missing on R1 in the fault variant. First add the OSPF-only test loopback and inspect the EIGRP topology; restore redistribution and metric. Enable ip ospf 1 area 0 on the test loopback.","Design separate routing domains by limiting EIGRP to R1–R2 and OSPF to the remaining transit links; make R1 the border, add route tags for mutual redistribution and prevent feedback.","show ip protocols;show ip eigrp topology;show ip route","The test prefix is visible in the EIGRP topology after recovery; the RIB may prefer OSPF."],
+["iBGP Loopback Peering","Build OSPF area 0 for all loopbacks. Use AS65000 on R1–R5, full mesh over Loopback0 with update-source Loopback0. Add R5 Loopback10 198.51.100.5/32 and advertise it using BGP.","The R1–R2 loopback session fails; check IGP reachability and the TCP/179 source address. Restore peer configuration.","Replace the full mesh with R1 as route reflector and R2–R5 as clients; configure route-reflector-client on R1 per peer. Compare session count and received prefix.","show ip bgp summary;show ip bgp;show ip route 198.51.100.5","Ten unique full-mesh sessions (four per router) are Established; the test prefix is on all routers."],
+["GRE Troubleshooting","Build OSPF underlay and GRE between R1 Loopback0 and R5 Loopback0. Tunnel0 R1 192.0.2.1/30, R5 192.0.2.2/30; ping the remote tunnel.","The tunnel fails despite a working underlay. Check tunnel source/destination and routing toward the destination; restore connectivity.","Create extra loopbacks 198.51.100.1/32 and .5/32 outside OSPF; route them through the tunnel and test sourced pings. Explain why the underlay route must never point through the tunnel.","show interface Tunnel0;show ip route;show ip ospf neighbor","Tunnel is up/up and remote tunnel IP responds to ping; the underlay remains separate."],
+["ACL Troubleshooting","Build OSPF area 0. Create LAB-FILTER inbound on R1 Gi0/0 with permit ip any any. Test ping from R2 to R1 Loopback0 and record counters.","Traffic via R1 Gi0/0 is blocked. Inspect ACL sequences and counters; restore allowed traffic without removing the entire ACL.","Create a specific deny ICMP from R2 to R1 Loopback0 before permit ip any any; demonstrate blocked echo requests and the permitted OSPF adjacency.","show access-lists;show ip interface Gi0/0;show ip ospf neighbor","The ACL permit works; OSPF and allowed pings are restored."],
+["IP SLA Tracking","Build OSPF area 0. Configure R1 IP SLA 1 ICMP echo to 10.35.1.2, frequency 5, schedule forever, track 1. Verify state.","Track is down or SLA is not running. Inspect schedule, statistics and reachability, then restore operation.","Create a tracked static /32 to 198.51.100.5 via R2 and a backup via R4 with AD 200; configure return routes and the destination on R5. Shut down the primary link to test failover.","show ip sla statistics;show track;show ip route","SLA is successful and track is up; after failure, the tracked route is removed and the backup is selected."],
+["Assurance Logging","Build OSPF area 0. Enable buffered logging 16384 informational and timestamps on R1. Generate a controlled link down/up event on Gi0/0.","The log buffer is missing. Check show logging and configuration; restore buffered logging and demonstrate a new event.","Create a chronological incident report from log timestamps, neighbor states and ping loss; design remote syslog without claiming a real collector.","show logging;show ip ospf neighbor;show clock","A timestamped link event is present; the chronology is explained."],
+["Prefix List and Route Map","Build OSPF area 0. Create LAB prefix-list seq10 permit 172.16.0.0/16 le 32 and route-map LAB permit10 match ip address prefix-list LAB. Verify which prefixes match.","Test prefix 172.16.37.2/32 is no longer permitted. Inspect prefix list and route map; correct the sequence.","Add seq5 deny 172.16.37.2/32 and demonstrate ordering. Apply the policy to a controlled BGP import (first build eBGP on R1–R2) and compare the RIB.","show ip prefix-list;show route-map;show ip bgp","The policy object shows the correct match/deny; the BGP effect is tested only in the challenge after peering."]
 ]

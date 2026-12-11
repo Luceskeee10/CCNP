@@ -1,16 +1,16 @@
 # ENCOR 11 — eBGP
 
-![Netwerktopologie](topology.svg)
+![Network Topology](topology.svg)
 
-## Opdrachten
+## Lab Tasks
 
-| Lab | Opdrachtfiche | Startbestand |
+| Lab | Task Workbook | Starting File |
 |---|---|---|
 | 1 | [Configuration](01-configuration.md) | [Configuration.unl](Configuration.unl) |
 | 2 | [Troubleshooting](02-troubleshooting.md) | [Troubleshooting.unl](Troubleshooting.unl) |
 | 3 | [Challenge](03-challenge.md) | [Challenge.unl](Challenge.unl) |
 
-## IP- en interfaceplan
+## IP and Interface Plan
 
 | Link | A | B | IP A | IP B |
 |---:|---|---|---|---|
@@ -20,9 +20,9 @@
 | 4 | R3 Gi0/1 | R5 Gi0/0 | 10.11.4.1 | 10.11.4.2 |
 | 5 | R4 Gi0/1 | R5 Gi0/1 | 10.11.5.1 | 10.11.5.2 |
 
-### Router- en loopbackadressen
+### Router and loopback addresses
 
-| Device | Interface | IPv4-adres | Mask |
+| Device | Interface | IPv4 address | Mask |
 |---|---|---|---|
 | R1 | Gi0/0 | 10.11.1.1 | 255.255.255.252 |
 | R1 | Loopback0 | 172.16.11.1 | 255.255.255.255 |
@@ -40,10 +40,10 @@
 | R5 | Gi0/1 | 10.11.5.2 | 255.255.255.252 |
 | R5 | Loopback0 | 172.16.11.5 | 255.255.255.255 |
 
-Geen VPCS in deze topologie.
+No VPCS in this topology.
 
-## Evaluatie
+## Assessment
 
-Alle directe eBGP-sessies Established; alle /32 loopbacks bereikbaar.
+All directly connected eBGP sessions are Established; all /32 loopbacks are reachable.
 
-[Terug naar labcatalogus](../../LABCATALOGUS.md)
+[Back to lab catalog](../../LAB-CATALOG.md)

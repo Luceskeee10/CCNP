@@ -1,26 +1,26 @@
-# ENCOR 19 — Roaming (begeleid)
+# ENCOR 19 — Roaming (Guided)
 
-![Netwerktopologie](topology.svg)
+![Network Topology](topology.svg)
 
-## Opdrachten
+## Lab Tasks
 
-| Lab | Opdrachtfiche | Startbestand |
+| Lab | Task Workbook | Starting File |
 |---|---|---|
 | 1 | [Configuration](01-configuration.md) | [Configuration.unl](Configuration.unl) |
 | 2 | [Troubleshooting](02-troubleshooting.md) | [Troubleshooting.unl](Troubleshooting.unl) |
 | 3 | [Challenge](03-challenge.md) | [Challenge.unl](Challenge.unl) |
 
-## IP- en interfaceplan
+## IP and Interface Plan
 
 | Link | A | B | IP A | IP B |
 |---:|---|---|---|---|
-| 1 | R1 Gi0/0 | SW1 Gi0/0 | L2 / geen IP | L2 / geen IP |
-| 2 | SW1 Gi0/1 | PC1 eth0 | L2 / geen IP | 192.168.10.10 |
-| 3 | SW1 Gi0/2 | PC2 eth0 | L2 / geen IP | 192.168.20.10 |
+| 1 | R1 Gi0/0 | SW1 Gi0/0 | L2 / no IP | L2 / no IP |
+| 2 | SW1 Gi0/1 | PC1 eth0 | L2 / no IP | 192.168.10.10 |
+| 3 | SW1 Gi0/2 | PC2 eth0 | L2 / no IP | 192.168.20.10 |
 
-### Router- en loopbackadressen
+### Router and loopback addresses
 
-| Device | Interface | IPv4-adres | Mask |
+| Device | Interface | IPv4 address | Mask |
 |---|---|---|---|
 | R1 | Loopback0 | 172.16.19.1 | 255.255.255.255 |
 | R1 | Gi0/0.10 | 192.168.10.1 | 255.255.255.0 |
@@ -33,12 +33,12 @@
 | PC1 | 192.168.10.10/24 | 192.168.10.1 |
 | PC2 | 192.168.20.10/24 | 192.168.20.1 |
 
-Voer per host `ip ADRES/PREFIX GATEWAY` en `save` uit.
+For each host, enter `ip ADDRESS/PREFIX GATEWAY` and `save`.
 
-**Handmatige bekabelde voorbereiding:** op SW1 Gi0/0 trunk; VLAN 10 access op Gi0/1, VLAN 20 access op Gi0/2. Op R1 Gi0/0 no shutdown; subinterfaces .10 en .20 met encapsulation dot1Q VLAN-ID en bovenstaande IP’s. Dit is doelconfig, niet automatisch aanwezig.
+**Manual wired setup:** configure SW1 Gi0/0 as a trunk; VLAN 10 access on Gi0/1 and VLAN 20 access on Gi0/2. On R1 Gi0/0 use no shutdown; configure subinterfaces .10 and .20 with encapsulation dot1Q VLAN-ID and the IP addresses above. This is the target configuration, not automatically preconfigured.
 
-## Evaluatie
+## Assessment
 
-Correcte scheiding L2/L3 roam en reproduceerbaar testplan voor fysieke AP's.
+Correct distinction between Layer 2 and Layer 3 roaming and a reproducible test plan for physical APs.
 
-[Terug naar labcatalogus](../../LABCATALOGUS.md)
+[Back to lab catalog](../../LAB-CATALOG.md)

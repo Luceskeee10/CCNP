@@ -1,16 +1,16 @@
 # ENCOR 10 — OSPFv3
 
-![Netwerktopologie](topology.svg)
+![Network Topology](topology.svg)
 
-## Opdrachten
+## Lab Tasks
 
-| Lab | Opdrachtfiche | Startbestand |
+| Lab | Task Workbook | Starting File |
 |---|---|---|
 | 1 | [Configuration](01-configuration.md) | [Configuration.unl](Configuration.unl) |
 | 2 | [Troubleshooting](02-troubleshooting.md) | [Troubleshooting.unl](Troubleshooting.unl) |
 | 3 | [Challenge](03-challenge.md) | [Challenge.unl](Challenge.unl) |
 
-## IP- en interfaceplan
+## IP and Interface Plan
 
 | Link | A | B | IP A | IP B |
 |---:|---|---|---|---|
@@ -22,9 +22,9 @@
 | 6 | R4 Gi0/2 | R5 Gi0/1 | 10.10.6.1 | 10.10.6.2 |
 | 7 | R1 Gi0/2 | PC1 eth0 | 10.10.7.2 | 10.10.7.1 |
 
-### Router- en loopbackadressen
+### Router and loopback addresses
 
-| Device | Interface | IPv4-adres | Mask |
+| Device | Interface | IPv4 address | Mask |
 |---|---|---|---|
 | R1 | Gi0/0 | 10.10.1.1 | 255.255.255.252 |
 | R1 | Gi0/1 | 10.10.2.1 | 255.255.255.252 |
@@ -51,9 +51,9 @@
 |---|---|---|
 | PC1 | 10.10.7.1/30 | 10.10.7.2 |
 
-Voer per host `ip ADRES/PREFIX GATEWAY` en `save` uit.
+For each host, enter `ip ADDRESS/PREFIX GATEWAY` and `save`.
 
-### IPv6-doelplanning
+### IPv6 addressing plan
 
 | Link | A IPv6 | B IPv6 |
 |---|---|---|
@@ -64,10 +64,10 @@ Voer per host `ip ADRES/PREFIX GATEWAY` en `save` uit.
 | 5 | R3 2001:db8:10:5::1/64 | R5 2001:db8:10:5::2/64 |
 | 6 | R4 2001:db8:10:6::1/64 | R5 2001:db8:10:6::2/64 |
 
-Loopback0 R1–R5: 2001:db8:10:100::1 t/m ::5 /128.
+Loopback0 R1–R5: 2001:db8:10:100::1 through ::5 /128.
 
-## Evaluatie
+## Assessment
 
-IPv6 loopbacks zijn wederzijds bereikbaar; OSPFv3 adjacencies FULL.
+IPv6 loopbacks are mutually reachable; OSPFv3 adjacencies reach FULL.
 
-[Terug naar labcatalogus](../../LABCATALOGUS.md)
+[Back to lab catalog](../../LAB-CATALOG.md)

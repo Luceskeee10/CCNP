@@ -1,16 +1,16 @@
 # ENCOR 16 — GRE
 
-![Netwerktopologie](topology.svg)
+![Network Topology](topology.svg)
 
-## Opdrachten
+## Lab Tasks
 
-| Lab | Opdrachtfiche | Startbestand |
+| Lab | Task Workbook | Starting File |
 |---|---|---|
 | 1 | [Configuration](01-configuration.md) | [Configuration.unl](Configuration.unl) |
 | 2 | [Troubleshooting](02-troubleshooting.md) | [Troubleshooting.unl](Troubleshooting.unl) |
 | 3 | [Challenge](03-challenge.md) | [Challenge.unl](Challenge.unl) |
 
-## IP- en interfaceplan
+## IP and Interface Plan
 
 | Link | A | B | IP A | IP B |
 |---:|---|---|---|---|
@@ -19,9 +19,9 @@
 | 3 | EDGE1 Gi0/1 | PC1 eth0 | 10.16.3.1 | 10.16.3.2 |
 | 4 | EDGE2 Gi0/1 | PC2 eth0 | 10.16.4.1 | 10.16.4.2 |
 
-### Router- en loopbackadressen
+### Router and loopback addresses
 
-| Device | Interface | IPv4-adres | Mask |
+| Device | Interface | IPv4 address | Mask |
 |---|---|---|---|
 | EDGE1 | Gi0/0 | 10.16.1.1 | 255.255.255.252 |
 | EDGE1 | Gi0/1 | 10.16.3.1 | 255.255.255.252 |
@@ -40,10 +40,10 @@
 | PC1 | 10.16.3.2/30 | 10.16.3.1 |
 | PC2 | 10.16.4.2/30 | 10.16.4.1 |
 
-Voer per host `ip ADRES/PREFIX GATEWAY` en `save` uit.
+For each host, enter `ip ADDRESS/PREFIX GATEWAY` and `save`.
 
-## Evaluatie
+## Assessment
 
-Tunnel up/up en beide PC's bereikbaar via tunnel; verkeer naar tunnel destination gebruikt ISP.
+Tunnel is up/up and both PCs are reachable through it; traffic to the tunnel destination uses ISP.
 
-[Terug naar labcatalogus](../../LABCATALOGUS.md)
+[Back to lab catalog](../../LAB-CATALOG.md)

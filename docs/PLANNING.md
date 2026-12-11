@@ -1,7 +1,7 @@
-# Leerplanning – 29 hoofdstukken
+# Study Plan — 29 Chapters
 
-**Voorstel: 16 weken**, ongeveer 6–10 uur per week. Hoofdstukken 1–5 in week 1–3; 6–10 in week 4–7; 11–16 in week 8–11; 17–24 in week 12–14; 25–29 en final challenges in week 15–16.
+**Suggested duration: 16 weeks**, approximately 6–10 hours per week. Chapters 1–5 in weeks 1–3; 6–10 in weeks 4–7; 11–16 in weeks 8–11; 17–24 in weeks 12–14; 25–29 and final challenges in weeks 15–16.
 
-Elk hoofdstuk: lees de bijhorende onderwerpen in de CCNP ENCOR OCG 2nd ed.; bouw de topo; config; breek één feature; troubleshooting; log de root cause; challenge; vul het CSV scoreblad in. Herhaal alle scores onder 80 na zeven dagen. 
+For each chapter: read the corresponding topics in the CCNP ENCOR OCG 2nd edition, load the topology, configure it, break one feature, troubleshoot, record the root cause, complete the challenge, and update the CSV tracker. Repeat all scores below 80% after seven days.
 
-Cisco kan de examenblauwdruk wijzigen; check de actuele Cisco exam topics wanneer je het examen plant. Dit project volgt de 29 inhoudelijke hoofdstukken van de Official Cert Guide 2nd ed., niet noodzakelijk één-op-één iedere nieuwste examenweging.
+Cisco may change the exam blueprint; check the current Cisco exam topics when scheduling the exam. This project follows the 29 content chapters of the Official Cert Guide 2nd edition, not necessarily every current exam weighting one-to-one.

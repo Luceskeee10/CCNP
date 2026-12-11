@@ -1,23 +1,23 @@
-# ENCOR 24.2 — Network assurance | Troubleshooting
+# ENCOR 24.2 — Network Assurance | Troubleshooting
 
-**Duur:** 30 minuten (richttijd) · **Lab:** [Troubleshooting.unl](Troubleshooting.unl)
+**Duration:** 30 minutes (suggested) · **Lab:** [Troubleshooting.unl](Troubleshooting.unl)
 
-## Scenario en opdracht
+## Scenario and Task
 
-Je beheert een geïsoleerd enterprise-oefennetwerk. Bouw eerst werkend; verwijder IP SLA schedule of zet verkeerde destination. Controleer statistieken en logging, herstel zonder routeprotocol te wijzigen.
+You are managing an isolated enterprise practice network. Build the working configuration first; remove the IP SLA schedule or set the wrong destination. Check statistics and logging; restore without altering the routing protocol.
 
-## Voorbereiding
+## Preparation
 
-1. Importeer de hieronder gelinkte UNL, start de nodes en controleer de basisconfiguratie. Deze variant is een begeleide oefening: bouw eerst de Configuration-opdracht en breng de genoemde fout aan in een kopie; laat indien mogelijk iemand anders de fout aanbrengen.
-2. Controleer de imagekeuze en alle benodigde interfaces met `show ip interface brief` of `show interfaces status`.
-3. Indien startup-config ontbreekt: gebruik [configs/Troubleshooting](configs/Troubleshooting) en sla de configuratie op. Voor VPCS gebruik de onderstaande adressen.
-4. Noteer uitgangssituatie, wijzig alleen de benodigde devices en houd consoletoegang open.
+1. Import the linked UNL below, start the nodes and verify the baseline configuration. This variant is a guided exercise: complete the Configuration lab first and introduce the specified fault in a copy; have someone else inject the fault if possible.
+2. Verify the selected image and all required interfaces using `show ip interface brief` or `show interfaces status`.
+3. If the startup configuration is missing, use [configs/Troubleshooting](configs/Troubleshooting) and save the configuration. For VPCS, use the addresses below.
+4. Record the initial state, modify only the necessary devices and keep console access available.
 
-## Netwerktekening
+## Network Diagram
 
-![Netwerktopologie](topology.svg)
+![Network Topology](topology.svg)
 
-## Interface- en IP-plan
+## Interface and IP Addressing Plan
 
 | Link | A | B | IP A | IP B |
 |---:|---|---|---|---|
@@ -29,9 +29,9 @@ Je beheert een geïsoleerd enterprise-oefennetwerk. Bouw eerst werkend; verwijde
 | 6 | R4 Gi0/2 | R5 Gi0/1 | 10.24.6.1 | 10.24.6.2 |
 | 7 | R1 Gi0/2 | PC1 eth0 | 10.24.7.2 | 10.24.7.1 |
 
-### Router- en loopbackadressen
+### Router and loopback addresses
 
-| Device | Interface | IPv4-adres | Mask |
+| Device | Interface | IPv4 address | Mask |
 |---|---|---|---|
 | R1 | Gi0/0 | 10.24.1.1 | 255.255.255.252 |
 | R1 | Gi0/1 | 10.24.2.1 | 255.255.255.252 |
@@ -58,38 +58,38 @@ Je beheert een geïsoleerd enterprise-oefennetwerk. Bouw eerst werkend; verwijde
 |---|---|---|
 | PC1 | 10.24.7.1/30 | 10.24.7.2 |
 
-Voer per host `ip ADRES/PREFIX GATEWAY` en `save` uit.
+For each host, enter `ip ADDRESS/PREFIX GATEWAY` and `save`.
 
-## Uitvoering
+## Execution
 
-- [ ] Controleer de fysieke/logische links en lokale IP-connectiviteit.
-- [ ] Voer de eisen uit **Scenario en opdracht** in volgorde uit; maak vóór een wijziging een kopie van je werkende config.
-- [ ] Leg een voorspelling vast (route, poortrol, neighbor of policy-resultaat) en vergelijk met de uitkomst.
-- [ ] Test de normale en afwijkende situatie; herstel iedere tijdelijke fout.
+- [ ] Verify physical/logical links and local IP connectivity.
+- [ ] Complete the requirements in **Scenario and Task** in order; save a copy of your working configuration before making changes.
+- [ ] Record a prediction (route, port role, neighbor or policy result) and compare it with the actual outcome.
+- [ ] Test normal and abnormal conditions; reverse every temporary fault.
 
-## Verificatie en acceptatie
+## Verification and Acceptance
 
-- [ ] `show logging`: noteer relevante output.
-- [ ] `show ip sla statistics`: noteer relevante output.
-- [ ] `show track`: noteer relevante output.
+- [ ] `show logging`: record relevant output.
+- [ ] `show ip sla statistics`: record relevant output.
+- [ ] `show track`: record relevant output.
 
-**Geslaagd wanneer:** SLA succesvol met track up; linkevent verschijnt in buffered logs.
+**Pass criteria:** SLA succeeds with track up; the link event appears in buffered logs.
 
-## In te leveren bij jezelf
+## Self-Assessment Deliverables
 
-| Bewijs | Ingevuld |
+| Evidence | Completed |
 |---|---|
-| Gebruikte image en versie | |
-| Begintoestand / symptoom | |
-| Belangrijkste configuratiewijziging | |
-| Show-output of pingbewijs vóór/na | |
-| Root cause / ontwerpkeuze | |
-| Zelfscore /10 | |
+| Image and version used | |
+| Initial state / symptom | |
+| Key configuration change | |
+| Show command output or ping evidence before/after | |
+| Root cause / design decision | |
+| Self-score /10 | |
 
-Score: 4 punten correcte eisen, 3 verificatiebewijs, 2 analyse, 1 herstel/documentatie. Bij 8/10 geslaagd.
+Scoring: 4 points for meeting requirements, 3 for verification evidence, 2 for analysis, 1 for recovery/documentation. Pass at 8/10.
 
-## Oplossingen (pas achteraf)
+## Solutions (review only after completion)
 
-[Referentieconfiguratie](configs/Solution) — bij begeleide onderwerpen is dit alleen de basisconfiguratie, niet een volledig antwoord. Geen ingebouwde fout; gebruik de scenario-eisen en acceptatiecriteria.
+[Reference configuration](configs/Solution) — for guided topics, this is only the baseline configuration, not a complete solution. No injected fault; use the scenario requirements and acceptance criteria.
 
-[Terug naar hoofdstuk](README.md)
+[Back to chapter](README.md)

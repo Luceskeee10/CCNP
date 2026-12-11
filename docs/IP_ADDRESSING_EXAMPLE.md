@@ -1,6 +1,6 @@
-# Voorbeeld IP addressing (zelf aanpassen aan de specifieke interface)
+# Example IP Addressing (adapt to the specific interface)
 
-Voor router-routerlinks gebruik unieke /30 IPv4-subnets, bijvoorbeeld:
+Use unique /30 IPv4 subnets for router-to-router links, for example:
 
 | Link | A | B |
 |---|---|---|

@@ -11,53 +11,17 @@ Start with the configuration workbook, then open the independent troubleshooting
 
 The packages use repository image names. Live EVE validation is pending. VPCS setup is manual. Check the optional XE dependency before starting ENCOR 15.
 
-## Academy 2.0
+## Additional practice
 
-**[Open the new Academy 2.0](academy-v2/README.md)** · [230 exercise catalog](academy-v2/LAB-CATALOG.md) · [Blueprint coverage](academy-v2/BLUEPRINT.md)
+| Collection | Exercises | Where to start |
+|---|---:|---|
+| Academy 2.0 | 230 | [Module downloads](academy-v2/README.md) · [Catalog](academy-v2/LAB-CATALOG.md) · [Coverage](academy-v2/BLUEPRINT.md) |
+| Legacy | 111 | [Setup and downloads](eve-ng/README.md) · [Catalog](eve-ng/LAB-CATALOG.md) · [Capstone](FINAL-CAPSTONE.md) |
 
-230 new English exercises with 121 injected-fault variants, including 30 timed replays and 10 capstones, using lightweight prebuilt EVE-NG topologies. Guided and feature-dependent exercises are marked. See the validation guide for live-test requirements.
+Keep the workbook and import package from the same collection. Chapter numbers and address plans differ across collections.
 
-## Original chapter-based track (111 legacy exercises)
+## Resources
 
-The original 111 exercises remain available for revision. Wireless chapters 17–21 are optional enrichment, not part of ENCOR v1.2.
-
-## Legacy setup
-
-1. Start EVE-NG and verify IOSv and IOSvL2.
-2. Download the [ENCOR import ZIP](eve-ng/Legacy-ENCOR.zip) or [ENARSI import ZIP](eve-ng/Legacy-ENARSI.zip) using GitHub's Download raw file option.
-3. In EVE-NG, select **Import lab**, then select the ZIP without extracting it.
-4. Open one lab, start the nodes, check **Startup-configs**, and apply the VPCS configurations.
-5. Open the [complete lab catalog with all 111 task workbooks](eve-ng/LAB-CATALOG.md). Select the chapter and lab variant. All relevant IP addresses, interfaces, objectives, scenarios and verification criteria are on the task page.
-
-| Package | Topics | UNL files |
-|---|---:|---:|
-| ENCOR | 29 | 87 |
-| ENARSI extension | 8 | 24 |
-| Total | 37 | 111 |
-
-Each folder includes a prebuilt topology, SVG network diagram, interface mapping, configuration files and three exercise variants. Configuration and Challenge start with a baseline configuration; Troubleshooting contains an injected fault for supported scenarios. Other scenarios are explicitly guided exercises rather than preconfigured fault snapshots. This does not guarantee full exam coverage.
-
-## Image profile
-
-| Role | EVE folder name | Template |
-|---|---|---|
-| Router | vios-router | vios |
-| Switch | viosl2-switch | viosl2 |
-| Host | Built-in VPCS | vpcs |
-| IOS-XE advanced practice (optional) | c8000v-17.06.03 | c8000v |
-| IOS-XE alternative (optional) | csr1000vng-universalk9.17.03.05 | csr1000vng |
-
-The ZIPs use lightweight IOSv/IOSvL2 images to suit a 32 GB laptop and remain within seven network devices per lab. Use legally obtained images. CSR and Catalyst are optional manual replacements for individual IOS-XE exercises; their interface names differ. No vendor images are included.
-
-- [Installation and import guide](eve-ng/INSTALLATION.md)
-- [ENCOR progress tracker](tracking/progress.csv)
-- [ENARSI progress tracker](eve-ng/ENARSI-progress.csv)
-- [Complete lab catalog](eve-ng/LAB-CATALOG.md)
-- [Final capstone](FINAL-CAPSTONE.md)
-- [Study plan](docs/PLANNING.md)
-- [Troubleshooting workflow](docs/TROUBLESHOOTING.md)
-- [Image compatibility](docs/IMAGE_COMPATIBILITY.md)
-
-## Status and limitations
-
-XML, links, configuration encoding and ZIP structure have been validated offline. The labs have not been started on a live EVE-NG server; verify startup configurations and image-specific CLI support. VPCS IP addresses must be set manually. Wireless RF/roaming, actual SD-Access/SD-WAN and certain security and automation features require additional appliances or sandboxes. The ENARSI extension is a foundational set, not a complete ENARSI course.
+- [Troubleshooting workflow](docs/TROUBLESHOOTING.md) · [Image compatibility](docs/IMAGE_COMPATIBILITY.md) · [Automation examples](automation/README.md)
+- [ENCOR integrated challenge](ENCOR/Chapter-16/Integrated-Challenge.md) · [ENARSI integrated challenge](ENARSI/Chapter-10/Integrated-Challenge.md)
+- Run `python3 scripts/check_all.py` from the repository root to verify all three collections offline. Use Python 3.10+ without optimization. These checks do not start devices.

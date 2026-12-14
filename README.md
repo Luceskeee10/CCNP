@@ -1,8 +1,17 @@
-# CCNP ENCOR & ENARSI — EVE-NG Learning Academy 2.0
+# CCNP Enterprise | EVE-NG practice
 
-An English-language, hands-on learning environment designed to help you practice technical terminology and scenario-based tasks in the language of the Cisco exams. EVE-NG is the supported lab platform.
+**[ENCOR 350-401](ENCOR/README.md)** · **[ENARSI 300-410](ENARSI/README.md)** · [Setup, sources and limitations](validation/SOURCES.md) · [Offline results](validation/results.txt)
 
-## Academy 2.0 — recommended track
+Start with the configuration workbook, then open the independent troubleshooting lab on the same address plan. Keep Solutions closed until you have recorded your evidence. Integrated challenges are in ENCOR 16 and ENARSI 10.
+
+| Track | Chapters | Configuration | Troubleshooting | Integrated | EVE import |
+|---|---:|---:|---:|---:|---|
+| ENCOR | 22 | 22 | 22 | 1 | [45 labs](eve-ng/CCNP-ENCOR-EVE.zip) |
+| ENARSI | 12 | 12 | 12 | 1 | [25 labs](eve-ng/CCNP-ENARSI-EVE.zip) |
+
+The packages use repository image names. Live EVE validation is pending. VPCS setup is manual. Check the optional XE dependency before starting ENCOR 15.
+
+## Academy 2.0
 
 **[Open the new Academy 2.0](academy-v2/README.md)** · [230 exercise catalog](academy-v2/LAB-CATALOG.md) · [Blueprint coverage](academy-v2/BLUEPRINT.md)
 
@@ -12,10 +21,10 @@ An English-language, hands-on learning environment designed to help you practice
 
 The original 111 exercises remain available for revision. Wireless chapters 17–21 are optional enrichment, not part of ENCOR v1.2.
 
-## Getting started
+## Legacy setup
 
 1. Start EVE-NG and verify IOSv and IOSvL2.
-2. Download the [ENCOR import ZIP](eve-ng/CCNP-ENCOR-EVE.zip) or [ENARSI import ZIP](eve-ng/CCNP-ENARSI-EVE.zip) using GitHub's Download raw file option.
+2. Download the [ENCOR import ZIP](eve-ng/Legacy-ENCOR.zip) or [ENARSI import ZIP](eve-ng/Legacy-ENARSI.zip) using GitHub's Download raw file option.
 3. In EVE-NG, select **Import lab**, then select the ZIP without extracting it.
 4. Open one lab, start the nodes, check **Startup-configs**, and apply the VPCS configurations.
 5. Open the [complete lab catalog with all 111 task workbooks](eve-ng/LAB-CATALOG.md). Select the chapter and lab variant. All relevant IP addresses, interfaces, objectives, scenarios and verification criteria are on the task page.

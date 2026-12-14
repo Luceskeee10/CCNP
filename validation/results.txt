@@ -1,0 +1,2 @@
+ENCOR 45 UNLs, 159 embedded Cisco configs checked
+ENARSI 25 UNLs, 100 embedded Cisco configs checked

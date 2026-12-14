@@ -198,7 +198,7 @@ def main():
     for p in sorted((ROOT/"topologies").glob("Chapter-*.json")):
         t=json.loads(p.read_text());out=dest/"ENCOR"/p.stem
         for variant in ("Configuration","Troubleshooting","Challenge"): labs.append(render(t,meta[t["chapter"]],out,variant,images))
-    with zipfile.ZipFile(dest/"CCNP-ENCOR-EVE.zip","w",zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(dest/"Legacy-ENCOR.zip","w",zipfile.ZIP_DEFLATED) as z:
         for p in labs:z.write(p,p.relative_to(dest))
     advanced=[
         ("OSPF path selection and timer mismatch","OSPF costs and timers","Compare paths before and after cost adjustment; repair adjacency"),
@@ -215,7 +215,7 @@ def main():
         t=json.loads(next((ROOT/"topologies").glob("Chapter-08-*.json")).read_text());t.update(chapter=ch,name=title)
         out=dest/"ENARSI"/f"{ch-29:02d}-{title.replace(' ','-')}"
         for variant in ("Configuration","Troubleshooting","Challenge"): more.append(render(t,{"focus":focus,"goal":goal,"fault_family":goal},out,variant,images))
-    with zipfile.ZipFile(dest/"CCNP-ENARSI-EVE.zip","w",zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(dest/"Legacy-ENARSI.zip","w",zipfile.ZIP_DEFLATED) as z:
         for p in more:z.write(p,p.relative_to(dest))
     print(f"Built {len(labs)+len(more)} UNL files")
 if __name__=="__main__":

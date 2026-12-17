@@ -1,0 +1,26 @@
+hostname R1
+no ip domain-lookup
+interface GigabitEthernet0/0
+ ip address 10.202.1.1 255.255.255.252
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ ip address 10.202.4.1 255.255.255.252
+ no shutdown
+exit
+interface Loopback0
+ ip address 172.16.202.1 255.255.255.255
+exit
+router ospf 1
+ router-id 1.1.1.1
+ network 10.202.1.0 0.0.0.3 area 0
+ network 10.202.4.0 0.0.0.3 area 0
+ network 172.16.202.1 0.0.0.0 area 0
+ passive-interface Loopback0
+ passive-interface Gi0/1
+exit
+router bgp 65000
+ neighbor 172.16.202.3 remote-as 65000
+ neighbor 172.16.202.3 update-source Loopback0
+exit
+end

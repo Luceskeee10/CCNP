@@ -1,0 +1,9 @@
+lab,mode,status,minutes,eve_version,image_version,evidence,notes
+C01-Campus,Configuration,Not started,,,,,
+C01-Campus,Troubleshooting,Not started,,,,,
+C02-OSPF-BGP,Configuration,Not started,,,,,
+C02-OSPF-BGP,Troubleshooting,Not started,,,,,
+C03-Redistribution,Configuration,Not started,,,,,
+C03-Redistribution,Troubleshooting,Not started,,,,,
+C04-Assurance-ACL,Configuration,Not started,,,,,
+C04-Assurance-ACL,Troubleshooting,Not started,,,,,

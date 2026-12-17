@@ -1,0 +1,35 @@
+hostname R3
+no ip domain-lookup
+interface GigabitEthernet0/0
+ ip address 10.202.2.2 255.255.255.252
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ ip address 10.202.3.1 255.255.255.252
+ no shutdown
+exit
+interface Loopback0
+ ip address 172.16.202.3 255.255.255.255
+exit
+router ospf 1
+ router-id 3.3.3.3
+ network 10.202.2.0 0.0.0.3 area 0
+ network 172.16.202.3 0.0.0.0 area 0
+ passive-interface Loopback0
+exit
+router bgp 65000
+ neighbor 172.16.202.1 remote-as 65000
+ neighbor 172.16.202.1 update-source Loopback0
+ neighbor 172.16.202.1 next-hop-self
+ neighbor 10.202.3.2 remote-as 65100
+exit
+router bgp 65000
+ network 10.202.4.0 mask 255.255.255.252
+exit
+router ospf 1
+ default-information originate always
+exit
+router bgp 65000
+ no neighbor 172.16.202.1 next-hop-self
+exit
+end

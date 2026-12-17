@@ -1,0 +1,21 @@
+hostname R3
+no ip domain-lookup
+interface GigabitEthernet0/0
+ ip address 10.203.2.2 255.255.255.252
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ ip address 10.203.3.1 255.255.255.252
+ no shutdown
+exit
+interface Loopback0
+ ip address 172.16.203.3 255.255.255.255
+exit
+router ospf 1
+ router-id 3.3.3.3
+ network 10.203.2.0 0.0.0.3 area 0
+ network 10.203.3.0 0.0.0.3 area 0
+ network 172.16.203.3 0.0.0.0 area 0
+ passive-interface Loopback0
+exit
+end

@@ -1,0 +1,43 @@
+hostname SW2
+no ip domain-lookup
+vtp mode transparent
+vlan 10
+ name USERS
+exit
+vlan 20
+ name SERVICES
+exit
+interface GigabitEthernet0/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+ no shutdown
+exit
+interface GigabitEthernet0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+ no shutdown
+exit
+spanning-tree mode rapid-pvst
+spanning-tree vlan 20 priority 4096
+interface GigabitEthernet0/0
+ channel-group 1 mode active
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ channel-group 1 mode active
+ no shutdown
+exit
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+exit
+end

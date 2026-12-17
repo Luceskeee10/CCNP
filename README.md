@@ -11,6 +11,12 @@ Start with the configuration workbook, then open the independent troubleshooting
 
 The packages use repository image names. Live EVE validation is pending. VPCS setup is manual. Check the optional XE dependency before starting ENCOR 15.
 
+## Start here: Multi-technology challenge labs
+
+**[Open the new challenge track](challenge-labs/README.md)** | [Download EVE-NG ZIP](challenge-labs/CCNP-Challenges.zip)
+
+Four original combined scenarios, eight pre-wired labs: campus switching, OSPF/BGP, redistribution and assurance/ACL. Each scenario has a clean configuration variant, a separate injected-fault variant, an English workbook, addressing, CLI fallback, acceptance tests and separate solutions. Live validation is pending.
+
 ## Academy 2.0
 
 **[Open the new Academy 2.0](academy-v2/README.md)** · [230 exercise catalog](academy-v2/LAB-CATALOG.md) · [Blueprint coverage](academy-v2/BLUEPRINT.md)

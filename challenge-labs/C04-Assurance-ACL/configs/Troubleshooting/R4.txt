@@ -1,0 +1,30 @@
+hostname R4
+no ip domain-lookup
+interface GigabitEthernet0/0
+ ip address 10.204.3.2 255.255.255.252
+ no shutdown
+exit
+interface Loopback0
+ ip address 172.16.204.4 255.255.255.255
+exit
+router ospf 1
+ router-id 4.4.4.4
+ network 10.204.3.0 0.0.0.3 area 0
+ network 172.16.204.4 0.0.0.0 area 0
+ passive-interface Loopback0
+exit
+ip access-list extended SERVICE-PROTECT
+ permit icmp host 172.16.204.1 host 172.16.204.4 echo
+ deny ip 10.204.4.0 0.0.0.3 host 172.16.204.4
+ permit ip any any
+exit
+interface Gi0/0
+ ip access-group SERVICE-PROTECT in
+exit
+ip access-list extended SERVICE-PROTECT
+ no 10
+exit
+interface Gi0/0
+ ip access-group SERVICE-PROTECT out
+exit
+end

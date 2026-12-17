@@ -1,0 +1,46 @@
+hostname R2
+no ip domain-lookup
+interface GigabitEthernet0/0
+ ip address 10.203.1.2 255.255.255.252
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ ip address 10.203.2.1 255.255.255.252
+ no shutdown
+exit
+interface Loopback0
+ ip address 172.16.203.2 255.255.255.255
+exit
+route-map EIGRP-TO-OSPF deny 10
+ match tag 200
+exit
+route-map EIGRP-TO-OSPF permit 20
+ set tag 100
+exit
+route-map OSPF-TO-EIGRP deny 10
+ match tag 100
+exit
+route-map OSPF-TO-EIGRP permit 20
+ set tag 200
+exit
+router eigrp 100
+ eigrp router-id 2.2.2.2
+ network 10.203.1.0 0.0.0.3
+ network 172.16.203.2 0.0.0.0
+ no auto-summary
+ passive-interface Loopback0
+ redistribute ospf 1 metric 10000 100 255 1 1500 route-map OSPF-TO-EIGRP
+exit
+router ospf 1
+ router-id 2.2.2.2
+ network 10.203.2.0 0.0.0.3 area 0
+ passive-interface Loopback0
+ redistribute eigrp 100 subnets route-map EIGRP-TO-OSPF
+exit
+router eigrp 100
+ no redistribute ospf 1
+exit
+route-map EIGRP-TO-OSPF permit 20
+ set tag 999
+exit
+end
